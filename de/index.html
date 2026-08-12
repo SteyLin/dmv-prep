@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Free Germany driving theory test (Fahrschule) practice with 24+23+24 questions. Switch between German & English. Traffic signs, rules and road safety - 100% free.">
 <meta name="twitter:url" content="https://drivereadyhub.com/de/">
 <meta name="twitter:image" content="https://drivereadyhub.com/og-image.png">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7503096549502749" crossorigin="anonymous"></script>
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Germany Fahrschule Theoriepruefung - Free Driving Theory Test (DE/EN) | DriveReady Hub", "url": "https://drivereadyhub.com/de/", "about": {"@type": "Thing", "name": "Germany driving theory test (Fahrschule)"}, "publisher": {"@type": "Organization", "name": "DriveReady Hub", "url": "https://drivereadyhub.com"}}</script>
 <style>
   :root{
@@ -52,6 +52,7 @@
   .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
   .breadcrumb a{text-decoration:none;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px;}
+  .hidden{display:none!important;}
 
   .langbar{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
   .langbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:700;transition:.12s;}
@@ -140,7 +141,7 @@
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;" id="doneTitle">Pruefung beendet</h2>
@@ -154,8 +155,8 @@
 
   <p class="foot src" id="src">Fragen sind Theoriepruefungs-Material im Stil des TUEV/DEKRA (public domain). Nur zur Information, nicht mit TUEV, DEKRA oder einer Behoerde verbunden.</p>
 
-  
-  <div class="card" style="margin-top:24px;">
+<!-- COUNTRY_GUIDE_START -->
+<div class="card" style="margin-top:24px;">
     <h2>Über die deutsche Theorieprüfung</h2>
     <p>Die deutsche Fahrerlaubnisprüfung (Theorie) wird von den Fahrschulen und TÜV/DEKRA durchgeführt. Sie umfasst Fragen zu Verkehrszeichen, Vorfahrt, Geschwindigkeit und dem Straßenverkehrsrecht. Unser Training deckt diese Themen auf Deutsch und Englisch ab, damit du die Prüfung sicher bestehst.</p>
     <h2>Was die Prüfung abdeckt</h2>
@@ -207,8 +208,9 @@
     <h2>Kostenlos und unabhängig</h2>
     <p>Das Training ist kostenlos und ohne Konto nutzbar. Komm jederzeit zurück, um dein Wissen aufzufrischen. Dieses Material ist eine Lernhilfe und ersetzt keine offizielle Prüfung.</p>
   </div>
+<!-- COUNTRY_GUIDE_END -->
 
-<div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
+  <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">&middot;</span>
     <a href="/uk/" style="color:var(--muted);text-decoration:none;">UK</a>
@@ -258,7 +260,7 @@ function loadTab(tab, useTimed){
   curTab=tab; idx=0; timed = !!useTimed;
   const qs=DATA[tab];
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);
-  done.classList.add('hidden'); quiz.classList.remove('hidden');
+  done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden');
   tabBadge.textContent = tabLabel(tab)+(timed?' ('+L('timeTitle')+')':'');
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===tab); });
   if(timed) startTimer(); else stopTimer();
@@ -305,7 +307,7 @@ function finish(){
   const qs=DATA[curTab];
   let correct=0; qs.forEach(function(q,i){ if(picks[i]===q.answer) correct++; });
   const total=qs.length; const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=tabLabel(curTab)+(timed?' ('+L('timeTitle')+')':'');
   document.getElementById('score').textContent=correct+' / '+total;
   document.getElementById('verdict').textContent = pct>=80 ? L('pass').replace('%',pct) : L('fail').replace('%',pct);
@@ -315,14 +317,14 @@ function finish(){
   rb.textContent = L('review')+' ('+wl.length+')';
 }
 document.getElementById('retryBtn').onclick=function(){ loadTab(curTab, timed); };
-document.getElementById('tabsBtn').onclick=function(){ done.classList.add('hidden'); quiz.classList.remove('hidden'); };
+document.getElementById('tabsBtn').onclick=function(){ done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); };
 document.getElementById('reviewBtn').onclick=function(){ const wl=wrongList(); if(!wl.length) return; reviewMode(wl); };
 document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ loadTab(t.dataset.tab, false); }; });
 document.getElementById('timedBtn').onclick=function(){ loadTab('full', true); };
 function reviewMode(wl){
   const qs=DATA[curTab];
   const rq = wl.map(function(i){ return {q:qs[i], a:picks[i]}; });
-  quiz.classList.remove('hidden'); done.classList.add('hidden');
+  quiz.classList.remove('hidden'); done.hidden=true; done.classList.add('hidden');
   tabBadge.textContent=L('review'); stopTimer();
   let r=0, rcorrect=0;
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);

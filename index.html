@@ -59,7 +59,7 @@
   .section-card .section-desc{font-size:.82rem; color:var(--muted); margin-top:3px; line-height:1.4;}
   .section-card .arrow{margin-left:auto; color:var(--accent); font-weight:700; font-size:.8rem;}
   .home-detail{margin-top:24px;}
-  .hidden{display:none;}
+  .hidden{display:none!important;}
   @media (max-width: 900px){
     .sections-row{grid-template-columns: repeat(2, 1fr);}
   }
@@ -378,7 +378,7 @@
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;">Exam Complete</h2>
@@ -687,7 +687,7 @@ function startQuiz(k){
   picks=new Array(qs.length).fill(-1);
   answered=new Array(qs.length).fill(false);
   idx=0;
-  home.classList.add('hidden'); done.classList.add('hidden'); quiz.classList.remove('hidden');
+  home.classList.add('hidden'); done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden');
   document.getElementById('stateBadge').textContent=STATES[k].name;
   render();
 }
@@ -735,7 +735,7 @@ function finish(){
   STATES[cur].questions.forEach((q,i)=>{if(picks[i]===q.answer)correct++;});
   const total=STATES[cur].questions.length;
   const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=STATES[cur].name;
   document.getElementById('score').textContent=`${correct} / ${total}`;
   let v=`${pct}% correct. `;
@@ -743,8 +743,8 @@ function finish(){
   document.getElementById('verdict').textContent=v;
 }
 document.getElementById('retryBtn').onclick=()=>startQuiz(cur);
-document.getElementById('homeBtn').onclick=()=>{ done.classList.add('hidden'); home.classList.remove('hidden'); };
-function goHome(){ quiz.classList.add('hidden'); done.classList.add('hidden'); home.classList.remove('hidden'); search.value=''; filterHome(''); }
+document.getElementById('homeBtn').onclick=()=>{ done.hidden=true; done.classList.add('hidden'); home.classList.remove('hidden'); };
+function goHome(){ quiz.classList.add('hidden'); done.hidden=true; done.classList.add('hidden'); home.classList.remove('hidden'); search.value=''; filterHome(''); }
 function homeBack(){ goHome(); }
 </script>
 </main>
@@ -792,13 +792,13 @@ function homeBack(){ goHome(); }
   <div style="text-align:center;color:var(--muted);font-size:.76rem;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/faq.html" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/faq" style="color:var(--muted);text-decoration:none;">FAQ</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/about.html" style="color:var(--muted);text-decoration:none;">About</a>
+    <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/privacy-policy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+    <a href="/pages/privacy-policy" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/contact.html" style="color:var(--muted);text-decoration:none;">Contact</a>
+    <a href="/pages/contact" style="color:var(--muted);text-decoration:none;">Contact</a>
     <br>
     DriveReady Hub — Informational only. Not affiliated with any DMV or government agency.
   </div>

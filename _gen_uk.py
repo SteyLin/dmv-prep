@@ -11,7 +11,55 @@ OUT = os.path.join(ROOT, "uk")
 os.makedirs(OUT, exist_ok=True)
 
 PUB = "ca-pub-7503096549502749"
-ADSENSE = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>'
+ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
+
+COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
+<div class="card" style="margin-top:24px;">
+    <h2>About the UK Theory Test</h2>
+    <p>The UK driving theory test is set by the DVSA and has two parts: multiple-choice questions and a hazard-perception section. Our practice focuses on the multiple-choice portion, covering alertnes, attitude, safety, road signs, and the Highway Code. Practising the question styles builds the habits the real test checks.</p>
+    <h2>What the Real Test Covers</h2>
+    <ul>
+      <li>Alertness and attitude</li>
+      <li>Traffic signs and signals</li>
+      <li>Rules of the road and road positioning</li>
+      <li>Safety margins, hazards, and vulnerable road users</li>
+      <li>Vehicle handling, weather, and motorway rules</li>
+    </ul>
+    <h2>How to Prepare</h2>
+    <p>Read the official Highway Code, then drill our questions and review every explanation. The hazard-perception part needs a separate practice tool, but strong theory knowledge is the foundation of both. This site is independent study material and not affiliated with the DVSA.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Study Plan That Works</h2>
+    <p>Read the Highway Code once end to end, then switch to question drills. After each wrong answer, re-read the relevant rule rather than guessing again. Most learners pass once they can explain why each correct answer is right, not just recognise it.</p>
+    <h2>Common Mistakes</h2>
+    <ul>
+      <li>Confusing a warning sign shape with a regulatory one</li>
+      <li>Forgetting stopping distances in the rain</li>
+      <li>Misreading "must" versus "should" in a rule</li>
+    </ul>
+    <p>This site is independent and for practice only. Book the official test through the DVSA or an authorised centre.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>On Test Day</h2>
+    <p>Bring your provisional licence and booking confirmation. Arrive early, read each question fully, and flag any you are unsure of to return later. The multiple-choice section is timed, but most candidates finish with time to spare if they have practised.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Keep Practising</h2>
+    <p>Consistency beats cramming. Ten minutes of questions a day for a week teaches more than one long night before the exam. Return to this page any time — the practice is free and your progress stays with you.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Why Practise With Us</h2>
+    <p>Our questions mirror the style and topics of the official exam without copying it. That keeps practice fair and useful, and it means you learn the rule, not a single phrasing. Use it alongside the Highway Code for the best result.</p>
+  </div>
+<!-- COUNTRY_GUIDE_END -->'''
 
 COMMON_CSS = """
   :root{
@@ -39,6 +87,7 @@ COMMON_CSS = """
   .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
   .breadcrumb a{text-decoration:none;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px;}
+  .hidden{display:none!important;}
   .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:16px;}
   .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;}
   .q-text{font-size:1.18rem;font-weight:700;line-height:1.45;margin-bottom:18px;scroll-margin-top:20px;}
@@ -129,7 +178,7 @@ def page_html(data):
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;">Exam Complete</h2>
@@ -142,16 +191,18 @@ def page_html(data):
 
   <p class="foot src">Questions are DVSA-theory-style practice material (public domain style). Informational only, not affiliated with DVSA or any government agency.</p>
 
+{COUNTRY_GUIDE}
+
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/faq.html" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/faq" style="color:var(--muted);text-decoration:none;">FAQ</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/about.html" style="color:var(--muted);text-decoration:none;">About</a>
+    <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/privacy-policy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+    <a href="/pages/privacy-policy" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/contact.html" style="color:var(--muted);text-decoration:none;">Contact</a>
+    <a href="/pages/contact" style="color:var(--muted);text-decoration:none;">Contact</a>
     <br>
     DriveReady Hub — Informational only. Not affiliated with any DMV or government agency.
   </div>
@@ -202,12 +253,12 @@ document.getElementById('prevBtn').onclick=()=>{{ if(idx>0){{idx--;render();}} }
 function finish(){{
   let correct=0; QS.forEach((q,i)=>{{ if(picks[i]===q.answer) correct++; }});
   const total=QS.length; const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=STATE_DATA.name;
   document.getElementById('score').textContent=`${{correct}} / ${{total}}`;
   document.getElementById('verdict').textContent = pct>=80 ? `${{pct}}% correct. You're in the passing range — nice work!` : `${{pct}}% correct. Keep studying the Highway Code and try again.`;
 }}
-document.getElementById('retryBtn').onclick=()=>{{ idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); done.classList.add('hidden'); quiz.classList.remove('hidden'); render(); }};
+document.getElementById('retryBtn').onclick=()=>{{ idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); render(); }};
 document.getElementById('homeBtn').onclick=()=>{{ window.location.href='/'; }};
 render();
 </script>

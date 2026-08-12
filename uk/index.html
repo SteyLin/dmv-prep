@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Free UK (DVSA) driving theory practice test with 86 questions covering road signs, safety, and the Highway Code. Study and check answers — 100% free.">
 <meta name="twitter:url" content="https://drivereadyhub.com/uk/">
 <meta name="twitter:image" content="https://drivereadyhub.com/og-image.png">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7503096549502749" crossorigin="anonymous"></script>
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "UK Driving Theory Practice Test — Free DVSA Style Prep | DriveReady Hub", "url": "https://drivereadyhub.com/uk/", "about": {"@type": "Thing", "name": "UK driving theory test"}, "publisher": {"@type": "Organization", "name": "DriveReady Hub", "url": "https://drivereadyhub.com"}}</script>
 <style>
   :root{
@@ -51,6 +51,7 @@
   .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
   .breadcrumb a{text-decoration:none;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px;}
+  .hidden{display:none!important;}
   .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:16px;}
   .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;}
   .q-text{font-size:1.18rem;font-weight:700;line-height:1.45;margin-bottom:18px;scroll-margin-top:20px;}
@@ -101,7 +102,7 @@
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;">Exam Complete</h2>
@@ -114,8 +115,8 @@
 
   <p class="foot src">Questions are DVSA-theory-style practice material (public domain style). Informational only, not affiliated with DVSA or any government agency.</p>
 
-  
-  <div class="card" style="margin-top:24px;">
+<!-- COUNTRY_GUIDE_START -->
+<div class="card" style="margin-top:24px;">
     <h2>About the UK Theory Test</h2>
     <p>The UK driving theory test is set by the DVSA and has two parts: multiple-choice questions and a hazard-perception section. Our practice focuses on the multiple-choice portion, covering alertnes, attitude, safety, road signs, and the Highway Code. Practising the question styles builds the habits the real test checks.</p>
     <h2>What the Real Test Covers</h2>
@@ -160,17 +161,18 @@
     <h2>Why Practise With Us</h2>
     <p>Our questions mirror the style and topics of the official exam without copying it. That keeps practice fair and useful, and it means you learn the rule, not a single phrasing. Use it alongside the Highway Code for the best result.</p>
   </div>
+<!-- COUNTRY_GUIDE_END -->
 
-<div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
+  <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/faq.html" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/faq" style="color:var(--muted);text-decoration:none;">FAQ</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/about.html" style="color:var(--muted);text-decoration:none;">About</a>
+    <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/privacy-policy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+    <a href="/pages/privacy-policy" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/contact.html" style="color:var(--muted);text-decoration:none;">Contact</a>
+    <a href="/pages/contact" style="color:var(--muted);text-decoration:none;">Contact</a>
     <br>
     DriveReady Hub — Informational only. Not affiliated with any DMV or government agency.
   </div>
@@ -221,12 +223,12 @@ document.getElementById('prevBtn').onclick=()=>{ if(idx>0){idx--;render();} };
 function finish(){
   let correct=0; QS.forEach((q,i)=>{ if(picks[i]===q.answer) correct++; });
   const total=QS.length; const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=STATE_DATA.name;
   document.getElementById('score').textContent=`${correct} / ${total}`;
   document.getElementById('verdict').textContent = pct>=80 ? `${pct}% correct. You're in the passing range — nice work!` : `${pct}% correct. Keep studying the Highway Code and try again.`;
 }
-document.getElementById('retryBtn').onclick=()=>{ idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); done.classList.add('hidden'); quiz.classList.remove('hidden'); render(); };
+document.getElementById('retryBtn').onclick=()=>{ idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); render(); };
 document.getElementById('homeBtn').onclick=()=>{ window.location.href='/'; };
 render();
 </script>

@@ -13,7 +13,50 @@ OUT = os.path.join(ROOT, "au")
 os.makedirs(OUT, exist_ok=True)
 
 PUB = "ca-pub-7503096549502749"
-ADSENSE = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>'
+ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
+
+COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
+<div class="card" style="margin-top:24px;">
+    <h2>About the Australian DKT</h2>
+    <p>The Driver Knowledge Test (DKT) is the written exam for a learner licence in Australia. Each state and territory shares common road rules but adds local items, so our practice blends the national rules with the themes most tested. Passing the DKT is the first step toward supervised driving and the practical test.</p>
+    <h2>What the DKT Covers</h2>
+    <ul>
+      <li>Road signs, signals, and road markings</li>
+      <li>Speed limits, alcohol, and fatigue rules</li>
+      <li>Following distances and safe gaps</li>
+      <li>Sharing the road with pedestrians, cyclists, and trucks</li>
+      <li>Negotiating intersections, roundabouts, and hazards</li>
+    </ul>
+    <h2>How to Prepare</h2>
+    <p>Read your state's official road users' handbook, then drill our questions and review the explanations. Practise until you can pass comfortably. This site is an independent study aid and not affiliated with any transport authority.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Study Plan That Works</h2>
+    <p>Read your state's road users' handbook, then drill our questions and review the explanations. Spend extra time on the topics where you miss answers. A comfortable pass mark in practice is the best signal you are ready.</p>
+    <h2>After the DKT</h2>
+    <p>Passing the DKT earns a learner licence with supervised-driving rules and logbook hours. The exact requirements differ by state, so check locally. This site is an independent study aid.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>On Test Day</h2>
+    <p>Bring accepted ID and any booking confirmation. Read each question fully and answer the ones you know first. Practised learners usually finish comfortably within the time limit.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Keep Practising</h2>
+    <p>Little and often wins. A few minutes of questions daily for a week builds lasting recall. Return whenever you like — the practice is free.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Why Practise With Us</h2>
+    <p>Our questions match the style and topics of the official exam without copying it. You learn the rule, not just one wording. Pair it with your state handbook for the strongest preparation.</p>
+  </div>
+<!-- COUNTRY_GUIDE_END -->'''
 
 COMMON_CSS = """
   :root{
@@ -41,6 +84,7 @@ COMMON_CSS = """
   .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
   .breadcrumb a{text-decoration:none;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px;}
+  .hidden{display:none!important;}
 
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
   .tab{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:11px 16px;border-radius:12px;cursor:pointer;font-size:.92rem;font-weight:700;transition:.12s;flex:1 1 auto;text-align:center;}
@@ -175,7 +219,7 @@ def page_html(au):
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;">Exam Complete</h2>
@@ -188,6 +232,8 @@ def page_html(au):
   </div>
 
   <p class="foot src">Questions are Australia DKT-style practice material (public domain style). Informational only, not affiliated with any state road authority or government agency.</p>
+
+{COUNTRY_GUIDE}
 
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
@@ -221,7 +267,7 @@ function loadTab(tab, useTimed){{
   curTab=tab; idx=0; timed = !!useTimed;
   const qs=DATA[tab];
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);
-  done.classList.add('hidden'); quiz.classList.remove('hidden');
+  done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden');
   tabBadge.textContent=TAB_LABEL[tab]+(timed?' (Timed)':'');
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===tab));
   if(timed) startTimer(); else stopTimer();
@@ -274,7 +320,7 @@ function finish(){{
   const qs=DATA[curTab];
   let correct=0; qs.forEach((q,i)=>{{ if(picks[i]===q.answer) correct++; }});
   const total=qs.length; const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=TAB_LABEL[curTab]+(timed?' (Timed)':'');
   document.getElementById('score').textContent=`${{correct}} / ${{total}}`;
   document.getElementById('verdict').textContent = pct>=80 ? `${{pct}}% correct. You're in the passing range - nice work!` : `${{pct}}% correct. Keep studying the road rules and try again.`;
@@ -284,7 +330,7 @@ function finish(){{
   rb.textContent = '🔁 Review Wrong Answers ('+wl.length+')';
 }}
 document.getElementById('retryBtn').onclick=()=>loadTab(curTab, timed);
-document.getElementById('tabsBtn').onclick=()=>{{ done.classList.add('hidden'); quiz.classList.remove('hidden'); }};
+document.getElementById('tabsBtn').onclick=()=>{{ done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); }};
 document.getElementById('reviewBtn').onclick=()=>{{ const wl=wrongList(); if(!wl.length) return; reviewMode(wl); }};
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>loadTab(t.dataset.tab, false));
 document.getElementById('timedBtn').onclick=()=>loadTab('full', true);
@@ -292,7 +338,7 @@ document.getElementById('timedBtn').onclick=()=>loadTab('full', true);
 function reviewMode(wl){{
   const qs=DATA[curTab];
   const rq = wl.map(i=>({{q:qs[i], a:picks[i]}}));
-  quiz.classList.remove('hidden'); done.classList.add('hidden');
+  quiz.classList.remove('hidden'); done.hidden=true; done.classList.add('hidden');
   tabBadge.textContent='Review Wrong Answers'; stopTimer();
   let r=0, rcorrect=0;
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);

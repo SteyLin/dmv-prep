@@ -10,7 +10,44 @@ OUT = os.path.join(ROOT, "ca")
 os.makedirs(OUT, exist_ok=True)
 
 PUB = "ca-pub-7503096549502749"
-ADSENSE = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>'
+ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
+
+COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
+<div class="card" style="margin-top:24px;">
+    <h2>About the Canadian Knowledge Test</h2>
+    <p>Each Canadian province runs its own written knowledge exam for a learner's permit (G1, Class 7, Learner's, etc.). While rules differ by province, the core topics — signs, right-of-way, speed, and sharing the road — are shared across the country. Our practice set mirrors those common themes.</p>
+    <h2>Common Topics by Province</h2>
+    <ul>
+      <li>Traffic signs, signals, and pavement markings</li>
+      <li>Right-of-way at intersections and roundabouts</li>
+      <li>Speed limits, school zones, and work zones</li>
+      <li>Sharing the road with cyclists, pedestrians, and large vehicles</li>
+    </ul>
+    <h2>How to Prepare</h2>
+    <p>Study your province's official driver handbook, then use our questions to find weak spots and review the explanations. Practice until you are consistently above the pass mark. This material is an independent study aid and not affiliated with any provincial ministry.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Study Plan That Works</h2>
+    <p>Read your province's handbook, then drill our questions and review every explanation. Focus extra time on the sections where you miss answers. A consistent pass mark in practice usually means you are ready for the real exam.</p>
+    <h2>After the Knowledge Test</h2>
+    <p>Once you pass, you receive a learner permit and must complete a waiting period and supervised driving before the road test. Rules for hours and passengers vary by province, so check the local guidelines early.</p>
+    <p>This material is an independent study aid and not affiliated with any provincial ministry.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>On Test Day</h2>
+    <p>Bring accepted ID and any required fee or documents. Read each question carefully and answer what you know first, then return to the harder ones. A calm, prepared approach is the easiest way to pass.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Keep Practising</h2>
+    <p>Short, regular sessions beat last-minute cramming. A few minutes of questions each day for a week builds real recall. Come back any time — practice is free and always here.</p>
+  </div>
+<!-- COUNTRY_GUIDE_END -->'''
 
 COMMON_CSS = """
   :root{
@@ -38,6 +75,7 @@ COMMON_CSS = """
   .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
   .breadcrumb a{text-decoration:none;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px;}
+  .hidden{display:none!important;}
 
   .exambar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;}
   .exambar .timed{background:var(--card);border:1px solid var(--line);color:var(--accent);padding:9px 16px;border-radius:12px;font-weight:800;font-size:.95rem;display:none;}
@@ -117,7 +155,7 @@ function finish(){
   stopTimer();
   let correct=0; QS.forEach(function(q,i){ if(picks[i]===q.answer) correct++; });
   const total=QS.length; const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=STATE_DATA.name+(timed?' (Timed)':'');
   document.getElementById('score').textContent=correct+' / '+total;
   document.getElementById('verdict').textContent = pct>=80 ? pct+'% correct. You\'re in the passing range - nice work!' : pct+'% correct. Keep studying the handbook and try again.';
@@ -126,14 +164,14 @@ function finish(){
   rb.style.display = wl.length? 'inline-block':'none';
   rb.textContent = '🔁 Review Wrong Answers ('+wl.length+')';
 }
-document.getElementById('retryBtn').onclick=function(){ idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); timed=false; done.classList.add('hidden'); quiz.classList.remove('hidden'); stopTimer(); render(); };
+document.getElementById('retryBtn').onclick=function(){ idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); timed=false; done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); stopTimer(); render(); };
 document.getElementById('homeBtn').onclick=function(){ window.location.href='/'; };
 document.getElementById('reviewBtn').onclick=function(){ const wl=wrongList(); if(!wl.length) return; reviewMode(wl); };
-document.getElementById('timedBtn').onclick=function(){ timed=true; idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); done.classList.add('hidden'); quiz.classList.remove('hidden'); startTimer(); render(); };
+document.getElementById('timedBtn').onclick=function(){ timed=true; idx=0; picks=new Array(QS.length).fill(-1); answered=new Array(QS.length).fill(false); done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); startTimer(); render(); };
 
 function reviewMode(wl){
   const rq = wl.map(function(i){ return {q:QS[i], a:picks[i]}; });
-  quiz.classList.remove('hidden'); done.classList.add('hidden');
+  quiz.classList.remove('hidden'); done.hidden=true; done.classList.add('hidden');
   document.getElementById('stateBadge').textContent='Review Wrong Answers'; stopTimer();
   let r=0, rcorrect=0;
   function showR(){
@@ -241,7 +279,7 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;">Exam Complete</h2>
@@ -255,16 +293,18 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
 
   <p class="foot src">Questions are Canada knowledge-test-style practice material (public domain style). Informational only, not affiliated with any provincial ministry or government agency.</p>
 
+{COUNTRY_GUIDE}
+
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/faq.html" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/faq" style="color:var(--muted);text-decoration:none;">FAQ</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/about.html" style="color:var(--muted);text-decoration:none;">About</a>
+    <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/privacy-policy.html" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
+    <a href="/pages/privacy-policy" style="color:var(--muted);text-decoration:none;">Privacy Policy</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/contact.html" style="color:var(--muted);text-decoration:none;">Contact</a>
+    <a href="/pages/contact" style="color:var(--muted);text-decoration:none;">Contact</a>
     <br>
     DriveReady Hub - Informational only. Not affiliated with any DMV or government agency.
   </div>

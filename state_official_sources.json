@@ -482,20 +482,20 @@
   "nc": {
     "agency_name": "North Carolina Division of Motor Vehicles (NCDMV)",
     "agency_url": "https://www.ncdot.gov/dmv/",
-    "handbook_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/driver-handbook.pdf",
+    "handbook_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf",
     "knowledge_test_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Pages/driver-license-tests.aspx",
     "facts": [
       {
         "fact": "A Level One Limited Learner Permit is available at age 15 to applicants under 18 who meet driver-education and eligibility requirements.",
-        "source_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/driver-handbook.pdf"
+        "source_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf"
       },
       {
         "fact": "The knowledge test contains 25 questions and requires 20 correct answers to pass.",
-        "source_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/driver-handbook.pdf"
+        "source_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf"
       },
       {
         "fact": "Unless posted otherwise, the speed limit in cities and towns is 35 mph and outside cities and towns is 55 mph.",
-        "source_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/driver-handbook.pdf"
+        "source_url": "https://www.ncdot.gov/dmv/license-id/driver-licenses/new-drivers/Documents/nc-driver-handbook.pdf"
       }
     ]
   },

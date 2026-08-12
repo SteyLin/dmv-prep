@@ -13,7 +13,50 @@ OUT = os.path.join(ROOT, "ie")
 os.makedirs(OUT, exist_ok=True)
 
 PUB = "ca-pub-7503096549502749"
-ADSENSE = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>'
+ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
+
+COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
+<div class="card" style="margin-top:24px;">
+    <h2>About the Irish Driver Theory Test</h2>
+    <p>The Driver Theory Test (DTT) is the written exam for a learner permit in Ireland, managed by the RSA. It covers the Rules of the Road, road signs, alcohol limits, and hazard perception. Our practice mirrors those topics so you walk in prepared.</p>
+    <h2>What the DTT Covers</h2>
+    <ul>
+      <li>Road signs, markings, and traffic lights</li>
+      <li>Rules of the Road and right-of-way</li>
+      <li>Alcohol, drugs, and fatigue limits</li>
+      <li>Speed,安全距离, and stopping distances</li>
+      <li>Vulnerable road users and hazard perception</li>
+    </ul>
+    <h2>How to Prepare</h2>
+    <p>Study the official Rules of the Road book, then use our questions to find gaps and review each explanation. This material is an independent study aid and not affiliated with the RSA.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Study Plan That Works</h2>
+    <p>Study the official Rules of the Road, then use our questions to find gaps and review each explanation. Focus on the sections where you miss. A steady pass mark in practice usually means you are ready for the official test.</p>
+    <h2>After the DTT</h2>
+    <p>Passing the DTT gives you a learner permit, after which you complete Essential Driver Training and the practical test. Check the RSA's current steps early. This material is an independent study aid.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>On Test Day</h2>
+    <p>Bring photo ID and your booking details. Read each question carefully and answer what you know first. A calm, prepared approach helps you pass the first time.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Keep Practising</h2>
+    <p>Steady practice beats cramming. A few minutes of questions each day for a week sticks better than one late session. Come back any time — it is free.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Why Practise With Us</h2>
+    <p>Our questions reflect the style and topics of the official test without copying it. You learn the underlying rule, not a single phrase. Use it with the Rules of the Road for the best outcome.</p>
+  </div>
+<!-- COUNTRY_GUIDE_END -->'''
 
 COMMON_CSS = """
   :root{
@@ -41,6 +84,7 @@ COMMON_CSS = """
   .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
   .breadcrumb a{text-decoration:none;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px;}
+  .hidden{display:none!important;}
 
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
   .tab{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:11px 16px;border-radius:12px;cursor:pointer;font-size:.92rem;font-weight:700;transition:.12s;flex:1 1 auto;text-align:center;}
@@ -98,7 +142,7 @@ function loadTab(tab, useTimed){
   curTab=tab; idx=0; timed = !!useTimed;
   const qs=DATA[tab];
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);
-  done.classList.add('hidden'); quiz.classList.remove('hidden');
+  done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden');
   tabBadge.textContent=TAB_LABEL[tab]+(timed?' (Timed)':'');
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===tab); });
   if(timed) startTimer(); else stopTimer();
@@ -151,7 +195,7 @@ function finish(){
   const qs=DATA[curTab];
   let correct=0; qs.forEach(function(q,i){ if(picks[i]===q.answer) correct++; });
   const total=qs.length; const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=TAB_LABEL[curTab]+(timed?' (Timed)':'');
   document.getElementById('score').textContent=correct+' / '+total;
   document.getElementById('verdict').textContent = pct>=80 ? pct+'% correct. You\'re in the passing range - nice work!' : pct+'% correct. Keep studying the road rules and try again.';
@@ -161,7 +205,7 @@ function finish(){
   rb.textContent = '🔁 Review Wrong Answers ('+wl.length+')';
 }
 document.getElementById('retryBtn').onclick=function(){ loadTab(curTab, timed); };
-document.getElementById('tabsBtn').onclick=function(){ done.classList.add('hidden'); quiz.classList.remove('hidden'); };
+document.getElementById('tabsBtn').onclick=function(){ done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); };
 document.getElementById('reviewBtn').onclick=function(){ const wl=wrongList(); if(!wl.length) return; reviewMode(wl); };
 document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ loadTab(t.dataset.tab, false); }; });
 document.getElementById('timedBtn').onclick=function(){ loadTab('full', true); };
@@ -169,7 +213,7 @@ document.getElementById('timedBtn').onclick=function(){ loadTab('full', true); }
 function reviewMode(wl){
   const qs=DATA[curTab];
   const rq = wl.map(function(i){ return {q:qs[i], a:picks[i]}; });
-  quiz.classList.remove('hidden'); done.classList.add('hidden');
+  quiz.classList.remove('hidden'); done.hidden=true; done.classList.add('hidden');
   tabBadge.textContent='Review Wrong Answers'; stopTimer();
   let r=0, rcorrect=0;
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);
@@ -294,7 +338,7 @@ def page_html(ie):
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;">Exam Complete</h2>
@@ -307,6 +351,8 @@ def page_html(ie):
   </div>
 
   <p class="foot src">Questions are Ireland DTT-style practice material (public domain style). Informational only, not affiliated with the RSA or any government agency.</p>
+
+{COUNTRY_GUIDE}
 
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>

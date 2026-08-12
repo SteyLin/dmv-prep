@@ -18,7 +18,62 @@ OUT = os.path.join(ROOT, "de")
 os.makedirs(OUT, exist_ok=True)
 
 PUB = "ca-pub-7503096549502749"
-ADSENSE = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>'
+ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
+
+COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
+<div class="card" style="margin-top:24px;">
+    <h2>Über die deutsche Theorieprüfung</h2>
+    <p>Die deutsche Fahrerlaubnisprüfung (Theorie) wird von den Fahrschulen und TÜV/DEKRA durchgeführt. Sie umfasst Fragen zu Verkehrszeichen, Vorfahrt, Geschwindigkeit und dem Straßenverkehrsrecht. Unser Training deckt diese Themen auf Deutsch und Englisch ab, damit du die Prüfung sicher bestehst.</p>
+    <h2>Was die Prüfung abdeckt</h2>
+    <ul>
+      <li>Verkehrszeichen und Verkehrseinrichtungen</li>
+      <li>Vorfahrt und Verkehrsregeln</li>
+      <li>Geschwindigkeit und Abstände</li>
+      <li>Umweltbewusstes und defensives Fahren</li>
+      <li>Gefahrenlehre und Verhaltensregeln</li>
+    </ul>
+    <h2>So bereitest du dich vor</h2>
+    <p>Lies den offiziellen Fragenkatalog, wiederhole unsere Fragen und lies jede Erklärung. Dieses Material ist eine unabhängige Lernhilfe und nicht mit TÜV, DEKRA oder einer Behörde verbunden.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Effektiver Lernplan</h2>
+    <p>Lies den offiziellen Fragenkatalog, wiederhole dann unsere Fragen und lies jede Erklärung. Konzentriere dich auf die Themen, bei denen du Fehler machst. Wer die Regeln erklären kann, besteht sicherer als wer nur rät.</p>
+    <h2>Nach der Theorieprüfung</h2>
+    <p>Nach bestandener Theorie folgen die praktischen Fahrstunden und die Praxisprüfung. Die genauen Schritte regelt deine Fahrschule. Dieses Material ist eine unabhängige Lernhilfe.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Am Prüfungstag</h2>
+    <p>Nimm deinen Personalausweis oder Reisepass und die Anmeldebestätigung mit. Lies jede Frage genau und beantworte zuerst, was du sicher weißt. Mit ruhiger Vorbereitung bestehst du die Prüfung.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Bleib dran</h2>
+    <p>Kurze, regelmäßige Einheiten bringen mehr als nächtliches Büffeln. Ein paar Minuten täglich festigen das Wissen. Komm jederzeit zurück — das Training ist kostenlos.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Warum mit uns üben</h2>
+    <p>Unsere Fragen spiegeln Stil und Themen der offiziellen Prüfung wider, ohne sie zu kopieren. So lernst du die Regel und nicht nur eine Formulierung. Nutze es zusammen mit dem offiziellen Katalog.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Prüfungsablauf</h2>
+    <p>Die Theorieprüfung findet am PC statt und ist zeitlich begrenzt. Lies jede Frage in Ruhe, beantworte zuerst die sicheren, und kehre dann zu den schwierigen zurück. Wer regelmäßig übt, bleibt im Zeitlimit entspannt.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:18px;">
+    <h2>Kostenlos und unabhängig</h2>
+    <p>Das Training ist kostenlos und ohne Konto nutzbar. Komm jederzeit zurück, um dein Wissen aufzufrischen. Dieses Material ist eine Lernhilfe und ersetzt keine offizielle Prüfung.</p>
+  </div>
+<!-- COUNTRY_GUIDE_END -->'''
 
 COMMON_CSS = """
   :root{
@@ -46,6 +101,7 @@ COMMON_CSS = """
   .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:12px;}
   .breadcrumb a{text-decoration:none;}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px;}
+  .hidden{display:none!important;}
 
   .langbar{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
   .langbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:700;transition:.12s;}
@@ -122,7 +178,7 @@ function loadTab(tab, useTimed){
   curTab=tab; idx=0; timed = !!useTimed;
   const qs=DATA[tab];
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);
-  done.classList.add('hidden'); quiz.classList.remove('hidden');
+  done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden');
   tabBadge.textContent = tabLabel(tab)+(timed?' ('+L('timeTitle')+')':'');
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===tab); });
   if(timed) startTimer(); else stopTimer();
@@ -169,7 +225,7 @@ function finish(){
   const qs=DATA[curTab];
   let correct=0; qs.forEach(function(q,i){ if(picks[i]===q.answer) correct++; });
   const total=qs.length; const pct=Math.round(correct/total*100);
-  quiz.classList.add('hidden'); done.classList.remove('hidden');
+  quiz.classList.add('hidden'); done.hidden=false; done.classList.remove('hidden');
   document.getElementById('doneBadge').textContent=tabLabel(curTab)+(timed?' ('+L('timeTitle')+')':'');
   document.getElementById('score').textContent=correct+' / '+total;
   document.getElementById('verdict').textContent = pct>=80 ? L('pass').replace('%',pct) : L('fail').replace('%',pct);
@@ -179,14 +235,14 @@ function finish(){
   rb.textContent = L('review')+' ('+wl.length+')';
 }
 document.getElementById('retryBtn').onclick=function(){ loadTab(curTab, timed); };
-document.getElementById('tabsBtn').onclick=function(){ done.classList.add('hidden'); quiz.classList.remove('hidden'); };
+document.getElementById('tabsBtn').onclick=function(){ done.hidden=true; done.classList.add('hidden'); quiz.classList.remove('hidden'); };
 document.getElementById('reviewBtn').onclick=function(){ const wl=wrongList(); if(!wl.length) return; reviewMode(wl); };
 document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ loadTab(t.dataset.tab, false); }; });
 document.getElementById('timedBtn').onclick=function(){ loadTab('full', true); };
 function reviewMode(wl){
   const qs=DATA[curTab];
   const rq = wl.map(function(i){ return {q:qs[i], a:picks[i]}; });
-  quiz.classList.remove('hidden'); done.classList.add('hidden');
+  quiz.classList.remove('hidden'); done.hidden=true; done.classList.add('hidden');
   tabBadge.textContent=L('review'); stopTimer();
   let r=0, rcorrect=0;
   picks=new Array(qs.length).fill(-1); answered=new Array(qs.length).fill(false);
@@ -329,7 +385,7 @@ def page_html(de):
     <p class="foot" id="qCount"></p>
   </div>
 
-  <div id="done" class="hidden">
+  <div id="done" class="hidden" hidden>
     <div class="card result">
       <span class="badge" id="doneBadge"></span>
       <h2 style="margin-top:10px;" id="doneTitle">Pruefung beendet</h2>
@@ -342,6 +398,8 @@ def page_html(de):
   </div>
 
   <p class="foot src" id="src">Fragen sind Theoriepruefungs-Material im Stil des TUEV/DEKRA (public domain). Nur zur Information, nicht mit TUEV, DEKRA oder einer Behoerde verbunden.</p>
+
+{COUNTRY_GUIDE}
 
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>

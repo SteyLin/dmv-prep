@@ -181,17 +181,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drivereadyhub.com/pages/new-resident.html</loc>
+    <loc>https://drivereadyhub.com/pages/new-resident</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drivereadyhub.com/pages/road-signs.html</loc>
+    <loc>https://drivereadyhub.com/pages/road-signs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drivereadyhub.com/pages/faq.html</loc>
+    <loc>https://drivereadyhub.com/pages/faq</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -212,46 +212,46 @@
   <url><loc>https://drivereadyhub.com/de/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- Guides & tools: previously blocked by Disallow:/pages/ in robots.txt -->
-  <url><loc>https://drivereadyhub.com/pages/alcohol-laws.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/buying-financing.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/buying-history.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/buying-negotiate.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/buying-newused.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/checklist-buying.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/checklist-emergency.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/checklist-test-day.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/howto-change-tire.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/howto-check-oil.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/howto-jump-start.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/howto-parallel-park.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/insurance-estimate.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/insurance-factors.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/insurance-liability.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/insurance-newdriver.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/legal-lemon-law.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/legal-points-suspension.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/legal-real-id.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/legal-sr22.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/legal-traffic-school.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/license-lost-stolen.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/license-outofstate.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/maintenance-mileage.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/maintenance-mpg.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/maintenance-registration.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/maintenance-safety.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/right-of-way.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/state-ca.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/state-fl.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/state-ny.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/state-tx.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/tools-fuel-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/tools-loan-calculator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/tools-recalls.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/tools-safety-ratings.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/tools-title-transfer.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/tools-vin-basics.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/contact.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/legal-alcohol-laws.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://drivereadyhub.com/pages/privacy-policy.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/alcohol-laws</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/buying-financing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/buying-history</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/buying-negotiate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/buying-newused</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/checklist-buying</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/checklist-emergency</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/checklist-test-day</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/howto-change-tire</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/howto-check-oil</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/howto-jump-start</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/howto-parallel-park</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/insurance-estimate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/insurance-factors</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/insurance-liability</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/insurance-newdriver</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/legal-lemon-law</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/legal-points-suspension</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/legal-real-id</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/legal-sr22</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/legal-traffic-school</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/license-lost-stolen</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/license-outofstate</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/maintenance-mileage</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/maintenance-mpg</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/maintenance-registration</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/maintenance-safety</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/right-of-way</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/state-ca</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/state-fl</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/state-ny</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/state-tx</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/tools-fuel-calculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/tools-loan-calculator</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/tools-recalls</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/tools-safety-ratings</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/tools-title-transfer</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/tools-vin-basics</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/legal-alcohol-laws</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://drivereadyhub.com/pages/privacy-policy</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
