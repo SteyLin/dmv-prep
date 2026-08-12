@@ -314,6 +314,7 @@ def page_html(de):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="google-adsense-account" content="{PUB}">

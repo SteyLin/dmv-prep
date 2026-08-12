@@ -126,6 +126,7 @@ def page_html(data):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="google-adsense-account" content="{PUB}">
@@ -196,7 +197,7 @@ def page_html(data):
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/faq" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/question-methodology" style="color:var(--muted);text-decoration:none;">FAQ</a>
     <span style="margin:0 8px;">·</span>
     <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>

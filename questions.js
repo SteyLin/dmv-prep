@@ -1779,7 +1779,24 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "FL Handbook - §5.15 Stop Signs / 4-Way Stop",
-        "explanation": "If they arrive at the same time, the driver on the left yields to the driver on the right."
+        "explanation": "Florida's official handbook states the tie rule directly: when multiple vehicles arrive at a four-way stop at the same time, the driver on the left yields to the driver on the right. The keyed option is exact in substance.",
+        "officialSourceUrl": "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf",
+        "officialSourceTitle": "Official Florida Driver License Handbook",
+        "officialSourceSection": "Traffic signal power outage / four-way-stop procedure",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": false,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "Both may proceed immediately",
+            "explanation": "Simultaneous conflicting movements are resolved by the left-driver-yields rule; both do not proceed immediately."
+          },
+          {
+            "optionIndex": 1,
+            "option": "The driver on the right yields to the one on the left",
+            "explanation": "This reverses the official Florida rule."
+          }
+        ]
       },
       {
         "q": "If you are entering a paved road from an unpaved road, what should you do?",
@@ -5082,7 +5099,24 @@ window.QUESTIONS = {
         ],
         "answer": 1,
         "ref": "CA Driver Handbook - Passing",
-        "explanation": "No circumstance permits leaving the roadway to overtake a car. The choice stating illegality under all conditions fulfills the query's absolute restriction perfectly."
+        "explanation": "California DMV states that you must never leave the paved or main-traveled part of the road to pass. Even when passing on the right is otherwise allowed, you must remain on the roadway.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads/",
+        "officialSourceTitle": "Section 6: Navigating the Roads - California DMV",
+        "officialSourceSection": "Passing",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "If there are two or more one-way lanes.",
+            "explanation": "A one-way road may allow passing in an available lane, but it does not permit leaving the paved or main-traveled roadway."
+          },
+          {
+            "optionIndex": 2,
+            "option": "If the vehicle ahead is turning left.",
+            "explanation": "A left-turning vehicle may sometimes be passed on the right, but only while staying on the paved or main-traveled part of the road."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "When a railroad crossing is not controlled, what is the speed limit when you are within 100 feet and cannot see for 400 feet in both directions?",
@@ -5093,7 +5127,24 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "CA Driver Handbook - Railroad Crossings",
-        "explanation": "Uncontrolled crossing visibility limits trigger a reduced speed mandate. The 15 mph selection corresponds to the specified near-distance and sight-block scenario exactly."
+        "explanation": "The California DMV handbook sets a 15 mph limit within 100 feet of a railroad crossing when the tracks cannot be seen for 400 feet in both directions, unless the crossing is controlled by gates, a warning signal, or a flagger.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/",
+        "officialSourceTitle": "Section 7: Laws and Rules of the Road (Continued) - California DMV",
+        "officialSourceSection": "Speed Limits — Near Railroad or Light Rail Tracks",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "10 mph.",
+            "explanation": "The handbook specifies 15 mph for the stated visibility condition, not 10 mph."
+          },
+          {
+            "optionIndex": 2,
+            "option": "25 mph.",
+            "explanation": "Twenty-five mph is not the handbook limit for the stated uncontrolled, restricted-visibility railroad crossing."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "Which of the following is the proper procedure for parallel parking?",
@@ -5104,7 +5155,24 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "CA Driver Handbook - Parking",
-        "explanation": "Correct parallel parking begins beside the preceding parked car then reverses into the gap. That sequential backing method is the only matching procedural description."
+        "explanation": "California DMV instructs the driver to pull up alongside the vehicle in front of the space, stop in the specified alignment, check blind spots, and then back into the space. Option 0 is a concise but accurate summary of that sequence.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads-cont1/",
+        "officialSourceTitle": "California Driver's Handbook — Section 6: Navigating the Roads (Continued)",
+        "officialSourceSection": "Parking — Parallel Parking",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "Stop next to the vehicle behind the open space, and then drive forward into the space.",
+            "explanation": "The DMV procedure starts alongside the vehicle in front of the space, not the vehicle behind it, and then backs into the space rather than entering forward."
+          },
+          {
+            "optionIndex": 2,
+            "option": "Drive forward into the space without stopping.",
+            "explanation": "The official sequence requires pulling alongside, stopping, checking blind spots, and backing in; driving directly forward without stopping is not the stated procedure."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "What speed should you be driving when entering onto a highway?",
@@ -5115,7 +5183,24 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "CA Driver Handbook - Freeway Driving",
-        "explanation": "Matching the speed of existing highway traffic when entering prevents sudden braking or acceleration from other drivers, keeping all vehicles moving safely and reducing collision risk."
+        "explanation": "California DMV says to enter the highway from the proper on-ramp lane at or near the speed of traffic, then merge only when there is a safe gap.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+        "officialSourceTitle": "Section 8: Safe Driving - California DMV",
+        "officialSourceSection": "Merging and Exiting — Merging",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "Slower than the speed of traffic.",
+            "explanation": "Entering substantially slower than traffic can make the merge less predictable and does not follow the DMV instruction to be at or near traffic speed."
+          },
+          {
+            "optionIndex": 2,
+            "option": "Faster than the speed of traffic.",
+            "explanation": "The handbook does not instruct drivers to exceed traffic speed; the driver must match traffic closely and merge when safe."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "How many feet away should you switch from high beam to low beam headlights when approaching a vehicle coming towards you?",
@@ -5126,7 +5211,24 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "CA Driver Handbook - Headlights",
-        "explanation": "When approaching an oncoming vehicle, you must switch from high beam to low beam headlights 500 feet away, as specified in the CA Driver Handbook - Headlights to avoid blinding the other driver."
+        "explanation": "California DMV requires high beams to be dimmed within 500 feet of an oncoming vehicle so the other driver is not blinded.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/introduction-to-driving/",
+        "officialSourceTitle": "Section 5: An Introduction to Driving - California DMV",
+        "officialSourceSection": "Using Your Headlights",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "700 feet.",
+            "explanation": "The official oncoming-vehicle distance is 500 feet, not 700 feet."
+          },
+          {
+            "optionIndex": 2,
+            "option": "900 feet.",
+            "explanation": "The official oncoming-vehicle distance is 500 feet, not 900 feet."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "Who can legally park next to a curb painted blue?",
@@ -5137,7 +5239,24 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "CA Driver Handbook - Parking",
-        "explanation": "Only a person who is disabled and has a special placard or disabled person vehicle license plate may park next to a blue curb, per the CA Driver Handbook - Parking rules."
+        "explanation": "A blue curb is reserved for a disabled person, or a driver transporting a disabled person, when the vehicle displays the required special placard or license plate.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads-cont1/",
+        "officialSourceTitle": "Section 6: Navigating the Roads (Continued) - California DMV",
+        "officialSourceSection": "Parking — Colored Curbs",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "A person who will only be parked at the curb for less than 15 minutes.",
+            "explanation": "A short parking duration does not authorize use of a blue curb without the required disabled-person placard or plate."
+          },
+          {
+            "optionIndex": 2,
+            "option": "Someone who is either picking up or dropping off passengers at this location.",
+            "explanation": "Passenger pickup or drop-off alone does not authorize use of a blue curb without the required placard or plate."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "What should you do when there is a school bus ahead that starts flashing yellow warning lights?",
@@ -5148,7 +5267,24 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "CA Driver Handbook - School Buses",
-        "explanation": "When a school bus ahead starts flashing yellow warning lights, you should slow down and prepare to stop, as outlined in the CA Driver Handbook - School Buses."
+        "explanation": "Yellow flashing lights on a school bus warn that the bus is preparing to stop. California DMV instructs drivers to slow down and prepare to stop; red flashing lights require a full stop.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/",
+        "officialSourceTitle": "Section 7: Laws and Rules of the Road (Continued) - California DMV",
+        "officialSourceSection": "Around Children — School Buses",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "Cautiously pass the school bus on the left.",
+            "explanation": "Passing is unsafe while the bus is warning that it is about to stop and children may enter the roadway."
+          },
+          {
+            "optionIndex": 1,
+            "option": "Stop immediately and remain stopped.",
+            "explanation": "An immediate full stop is required for flashing red lights; yellow lights mean slow down and prepare to stop."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "Which of the following is a requirement of California's Basic Speed Law?",
@@ -5159,7 +5295,24 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "CA Driver Handbook - Speed Limits",
-        "explanation": "California's Basic Speed Law requires that you never drive faster than is safe for current conditions, per the CA Driver Handbook - Speed Limits."
+        "explanation": "California’s Basic Speed Law means you may never drive faster than is safe for current road, weather, visibility, pedestrian, bicycle, and traffic conditions, even when the posted limit is higher.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont2/",
+        "officialSourceTitle": "Section 8: Safe Driving (Continued) - California DMV",
+        "officialSourceSection": "Manage Your Speed — Basic Speed Law",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "Match your speed to that of your surrounding traffic.",
+            "explanation": "The speed of surrounding traffic is only one condition to consider; it does not replace the duty to choose a safe speed."
+          },
+          {
+            "optionIndex": 1,
+            "option": "Always drive the speed limit, regardless of conditions.",
+            "explanation": "Driving at the posted limit can still be unsafe in poor weather, limited visibility, congestion, or hazardous road conditions."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "You must notify the DMV within 5 days if you:",
@@ -5170,7 +5323,24 @@ window.QUESTIONS = {
         ],
         "answer": 1,
         "ref": "CA Driver Handbook - Owning a Vehicle",
-        "explanation": "You must notify the DMV within 5 days if you sell or transfer ownership of your vehicle, as stated in the CA Driver Handbook - Owning a Vehicle."
+        "explanation": "When you sell or transfer a vehicle, California DMV requires you to notify DMV within five days by filing a Notice of Transfer and Release of Liability.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/vehicle-registration-requirements/",
+        "officialSourceTitle": "Section 11: Vehicle Registration Requirements - California DMV",
+        "officialSourceSection": "Buying or Selling a Vehicle",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "Receive a traffic violation.",
+            "explanation": "The five-day notice rule in this handbook section concerns selling or transferring ownership, not receiving a traffic citation."
+          },
+          {
+            "optionIndex": 2,
+            "option": "Paint your vehicle a different color.",
+            "explanation": "Changing a vehicle’s paint color is not the event covered by the five-day Notice of Transfer and Release of Liability rule."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "Which of the following is an example of a safe driving practice?",
@@ -5181,7 +5351,24 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "CA Driver Handbook - Safe Driving",
-        "explanation": "A safe driving practice is to always keep your eyes moving to scan the surroundings, per the CA Driver Handbook - Safe Driving guidelines."
+        "explanation": "California DMV recommends continually moving your eyes and scanning at least 10 seconds ahead. This gives you more time to identify hazards and react without last-second moves.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+        "officialSourceTitle": "Section 8: Safe Driving - California DMV",
+        "officialSourceSection": "Scan Your Surroundings",
+        "lastVerified": "2026-08-12",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "Using your high-beam headlights in the fog.",
+            "explanation": "High beams reflect from fog and can reduce visibility; this is not the scanning practice described by DMV."
+          },
+          {
+            "optionIndex": 1,
+            "option": "Staring only at the middle of the road.",
+            "explanation": "Fixating on the center of the road prevents a driver from monitoring hazards ahead, beside, and behind the vehicle."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "What color curb does not allow vehicles to stop or park?",
@@ -5225,7 +5412,24 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "CA Driver Handbook - Speed Limits",
-        "explanation": "Unless otherwise posted, the speed limit in a California alley is 15 mph, as outlined in the CA Driver Handbook - Speed Limits."
+        "explanation": "California DMV states that the speed limit in an alley is 15 mph. The keyed option matches that official rule.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/",
+        "officialSourceTitle": "California Driver's Handbook — Section 7: Laws and Rules of the Road (Continued)",
+        "officialSourceSection": "Speed Limits — Alleys",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": false,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "25 mph",
+            "explanation": "The California DMV handbook gives 15 mph, not 25 mph, as the alley speed limit."
+          },
+          {
+            "optionIndex": 1,
+            "option": "20 mph",
+            "explanation": "The California DMV handbook gives 15 mph, not 20 mph, as the alley speed limit."
+          }
+        ]
       },
       {
         "q": "In California, what is the speed limit when approaching a blind intersection where you cannot see for 100 feet in either direction?",
@@ -17626,7 +17830,7 @@ window.QUESTIONS = {
         "explanation": "When a school bus is stopped with flashing red lights, all traffic approaching from either direction must stop at least 20 feet away from the bus."
       },
       {
-        "q": "At an intersection not controlled by signs or signals, two drivers stop at STOP signs at the same time at right angles. Who has the right-of-way?",
+        "q": "Where two drivers stop at STOP signs at the same time and are at right angles, who must yield?",
         "options": [
           "The driver on the left yields to the driver on the right",
           "The driver on the right yields to the driver on the left",
@@ -17634,7 +17838,24 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "NY Driver Manual - Chapter 5 (Intersections and Turns / Right-of-Way)",
-        "explanation": "When both stop simultaneously at right angles, the left driver yields to the right driver. First-arrival and left-yields-to-left are incorrect, so the left-yields-right rule fits the simultaneous stop condition."
+        "explanation": "New York DMV states that at an uncontrolled intersection, or when drivers stop at STOP signs at the same time at right angles, the driver on the left must yield to the driver on the right. Thus option 0 is correct. The stem should nevertheless be edited because an intersection cannot simultaneously be 'not controlled by signs' and have STOP signs; the official rule presents those as alternative situations.",
+        "officialSourceUrl": "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-5-intersections-and-turns",
+        "officialSourceTitle": "New York State Driver's Manual and Practice Tests — Chapter 5: Intersections and Turns",
+        "officialSourceSection": "Right-of-Way",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": false,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "The driver on the right yields to the driver on the left",
+            "explanation": "This reverses the official New York rule."
+          },
+          {
+            "optionIndex": 2,
+            "option": "Whoever reaches the intersection first",
+            "explanation": "The stem says the drivers stop at the same time, so there is no first-arriving driver; the right-side tie rule applies."
+          }
+        ]
       },
       {
         "q": "You cannot park, stop or stand within what distance of a fire hydrant?",
@@ -19076,7 +19297,24 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "TX Driver Handbook - Chapter 8: Speed and Speed Limits (Table 22)",
-        "explanation": "For alleys in Texas with no posted speed limit, the default allowed speed is 15 mph, so this option matches the described speed requirement."
+        "explanation": "Texas DPS lists an alley speed limit of 15 mph in Table 22. Local authorities may post a different lawful limit, so the question keeps its “unless otherwise posted” qualification.",
+        "officialSourceUrl": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf",
+        "officialSourceTitle": "Texas Driver Handbook (DL-7), Revised January 2026",
+        "officialSourceSection": "Chapter 8: Speed and Speed Limits — Table 22",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": false,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "30 mph",
+            "explanation": "Texas DPS lists 30 mph for an urban district, not for an alley."
+          },
+          {
+            "optionIndex": 2,
+            "option": "25 mph",
+            "explanation": "Texas DPS Table 22 lists 15 mph, not 25 mph, for an alley."
+          }
+        ]
       },
       {
         "q": "In Texas, at what blood alcohol concentration (BAC) is a driver age 21 or older considered legally intoxicated?",
@@ -19255,7 +19493,7 @@ window.QUESTIONS = {
         "explanation": "At a 4-way stop, the first to arrive proceeds first; if tied, yield right."
       },
       {
-        "q": "When two cars reach an intersection at the same time, who yields?",
+        "q": "At an intersection not controlled by signs or signals, if two cars arrive at the same time, who yields?",
         "options": [
           "The driver on the right yields",
           "Nobody",
@@ -19263,7 +19501,24 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "TX Right of Way",
-        "explanation": "For two cars arriving at an intersection at the same time, the driver on the left yields to the driver on the right, aligning with the standard right of way rule for this circumstance."
+        "explanation": "The keyed rule is correct for an uncontrolled intersection: the driver must yield to a vehicle approaching from the right, so the left-side driver yields. But the question says only 'an intersection' and does not say it is uncontrolled. At a signalized or signed intersection, the signs or signals govern; when one driver is turning left, additional right-of-way rules may govern. The item therefore overgeneralizes a conditional rule and should be revised to say 'At an intersection not controlled by signs or signals.'",
+        "officialSourceUrl": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf",
+        "officialSourceTitle": "Texas Driver Handbook",
+        "officialSourceSection": "Chapter 4: Right-of-Way — Intersections Not Controlled by Signs, Signals, Multi-Lanes, or Pavement",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": false,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "The driver on the right yields",
+            "explanation": "At the intended uncontrolled intersection, this reverses the official rule: traffic yields to a vehicle approaching from the right."
+          },
+          {
+            "optionIndex": 1,
+            "option": "Nobody",
+            "explanation": "At the intended uncontrolled intersection, one driver must yield to prevent conflicting movements; the driver with the other vehicle on the right yields."
+          }
+        ]
       },
       {
         "q": "Texas 'Move Over' law requires drivers to:",
@@ -19442,15 +19697,32 @@ window.QUESTIONS = {
         "explanation": "Pedestrians have right of way in marked crosswalks and at intersections, so yielding to them in these areas prevents collisions and protects vulnerable people using the roads."
       },
       {
-        "q": "Texas child passengers must use an approved restraint until:",
+        "q": "Texas child passengers under age 8 must use a federally approved child safety seat unless they are:",
         "options": [
-          "8 years old or 4'9\" tall",
+          "More than 4'9\" tall",
           "12 years old",
           "2 years old"
         ],
         "answer": 0,
         "ref": "TX Child Safety",
-        "explanation": "Children need a car seat or booster until age 8 or 4'9\"."
+        "explanation": "Texas DPS says a child under 8 must be secured in a federally approved child car seat unless the child is more than 4 feet 9 inches tall. Option 0 captures the age-or-height endpoint, though 'more than 4'9\" tall' would track the handbook more exactly than simply '4'9\" tall.'",
+        "officialSourceUrl": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf",
+        "officialSourceTitle": "Texas Driver Handbook",
+        "officialSourceSection": "Chapter 10: How Alcohol and Drugs Affect the Ability to Drive — Safety Belts",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": false,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 1,
+            "option": "12 years old",
+            "explanation": "The official child-seat threshold is under age 8, subject to the height exception; age 12 is not the stated endpoint."
+          },
+          {
+            "optionIndex": 2,
+            "option": "2 years old",
+            "explanation": "The official child-seat rule continues beyond age 2 for a child who remains under age 8 and does not exceed the height exception."
+          }
+        ]
       },
       {
         "q": "What is the speed limit in a Texas school zone when active?",
@@ -19582,7 +19854,25 @@ window.QUESTIONS = {
         ],
         "answer": 1,
         "ref": "TX Signals",
-        "explanation": "A dark signal is treated like a stop sign; proceed when safe."
+        "explanation": "The retrieved official Texas Driver Handbook explains normal steady and flashing signals but does not state what to do when an entire signal is dark because of a power outage. The keyed response is a familiar safety rule, but it cannot be certified for this audit from the official Texas material retrieved, so the item remains for manual official-source review rather than being asserted as verified.",
+        "officialSourceUrl": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf",
+        "officialSourceTitle": "Texas Driver Handbook",
+        "officialSourceSection": "Chapter 5: Signals, Signs, and Markers — Traffic Signals",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": true,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "Ignore it",
+            "explanation": "Unsafe and inconsistent with the handbook's general instruction that drivers must obey traffic controls, but the precise dark-signal procedure was not located in the retrieved official Texas source."
+          },
+          {
+            "optionIndex": 2,
+            "option": "A green light",
+            "explanation": "A dark signal displays no green indication; the handbook's permission to proceed on green applies only to a displayed steady green light. The precise outage rule still requires direct official confirmation."
+          }
+        ],
+        "manualReviewReason": "No explicit dark/inoperative-signal rule was found in the retrieved official Texas DPS handbook, and the live Texas DPS host timed out from this environment."
       },
       {
         "q": "Texas minimum tyre tread depth is:",
@@ -19637,7 +19927,24 @@ window.QUESTIONS = {
         ],
         "answer": 1,
         "ref": "TX Signs",
-        "explanation": "White rectangular traffic signs with black text are standard regulatory signs that communicate enforceable traffic rules, requirements, or instructions that drivers are required to follow."
+        "explanation": "Texas DPS classifies both black and white as regulation colors and says a vertical rectangle is generally a regulatory sign. It also explains that traffic signs inform drivers of regulations and regulate traffic movement. A white rectangle with black text therefore usually conveys a regulation or required instruction.",
+        "officialSourceUrl": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf",
+        "officialSourceTitle": "Texas Driver Handbook",
+        "officialSourceSection": "Chapter 5: Signals, Signs, and Markers — Traffic Signs; Tables 16 and 17",
+        "lastVerified": "2026-08-12",
+        "needsManualReview": false,
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "A direction only",
+            "explanation": "The handbook associates horizontal rectangles with guide signs, while vertical rectangles are generally regulatory; the described black-on-white sign is not limited to direction guidance."
+          },
+          {
+            "optionIndex": 2,
+            "option": "A warning",
+            "explanation": "The handbook associates general warnings with yellow and warning signs commonly with diamond shapes, not the described black-on-white regulatory format."
+          }
+        ]
       },
       {
         "q": "When sharing the road with a large truck you should:",

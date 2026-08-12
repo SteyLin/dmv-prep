@@ -179,11 +179,20 @@ def enrichment_html(state_key, full, questions):
         f'<span>{html.escape(label)}</span><span aria-hidden="true">↗</span></a>'
         for label, url in resources
     )
+    pilot_record = ""
+    if state_key in {"ca", "tx", "fl", "ny"}:
+        pilot_record = f'''\n    <div class="editorial-record" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);line-height:1.65;">
+      <p><strong>Prepared by:</strong> DriveReady Hub Editorial Team — a site process label, not a professional certification.</p>
+      <p><strong>Reviewed against official sources:</strong> The official agency, handbook, and test-information links below were checked in this release. Question-level citations appear only on questions that were manually verified.</p>
+      <p><strong>Last reviewed:</strong> August 12, 2026</p>
+      <p><strong>Sources:</strong> {resource_links}</p>
+      <p><strong>Report an error:</strong> <a href="mailto:hello@drivereadyhub.com">hello@drivereadyhub.com</a></p>
+    </div>'''
     official_panel = f'''<section class="official-panel" aria-labelledby="official-{state_key}">
     <div class="official-kicker">Verified official resources</div>
     <h2 id="official-{state_key}">Study with {agency_name} materials</h2>
     <p>This independent practice test is paired with direct {full} government resources. Check the official handbook and licensing page for the latest eligibility, testing, fee, and appointment requirements.</p>
-    <div class="resource-links">{resource_links}</div>
+    <div class="resource-links">{resource_links}</div>{pilot_record}
   </section>'''
 
     counts = topic_counts(questions)
@@ -339,6 +348,7 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="google-adsense-account" content="{PUB}">
@@ -421,7 +431,7 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/faq" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/question-methodology" style="color:var(--muted);text-decoration:none;">FAQ</a>
     <span style="margin:0 8px;">·</span>
     <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>
