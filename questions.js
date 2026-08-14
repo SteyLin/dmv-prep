@@ -19846,33 +19846,32 @@ window.QUESTIONS = {
         "explanation": "A circular traffic sign with a solid red border and horizontal white bar is a standard regulatory sign indicating that entry into the roadway ahead is prohibited for all drivers."
       },
       {
-        "q": "When a traffic signal is dark (power out) you should treat it as:",
+        "q": "What must a Texas driver do when facing a flashing red traffic signal?",
         "options": [
-          "Ignore it",
-          "A 4-way stop",
-          "A green light"
+          "Proceed through the intersection with caution",
+          "Stop, then proceed under the rules that apply after stopping at a stop sign",
+          "Treat the signal as a steady green light"
         ],
         "answer": 1,
-        "ref": "TX Signals",
-        "explanation": "The retrieved official Texas Driver Handbook explains normal steady and flashing signals but does not state what to do when an entire signal is dark because of a power outage. The keyed response is a familiar safety rule, but it cannot be certified for this audit from the official Texas material retrieved, so the item remains for manual official-source review rather than being asserted as verified.",
-        "officialSourceUrl": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf",
-        "officialSourceTitle": "Texas Driver Handbook",
-        "officialSourceSection": "Chapter 5: Signals, Signs, and Markers — Traffic Signals",
+        "ref": "Texas Transportation Code §544.008 — Flashing Signals",
+        "explanation": "Texas Transportation Code §544.008 requires a driver facing a flashing red signal to stop. The driver may proceed only under the rules that apply after stopping at a stop sign.",
+        "officialSourceUrl": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.544.htm#544.008",
+        "officialSourceTitle": "Texas Transportation Code Chapter 544 — Traffic Signs, Signals, and Markings",
+        "officialSourceSection": "Section 544.008 — Flashing Signals",
         "lastVerified": "2026-08-12",
-        "needsManualReview": true,
         "whyOtherChoicesAreWrong": [
           {
             "optionIndex": 0,
-            "option": "Ignore it",
-            "explanation": "Unsafe and inconsistent with the handbook's general instruction that drivers must obey traffic controls, but the precise dark-signal procedure was not located in the retrieved official Texas source."
+            "option": "Proceed through the intersection with caution",
+            "explanation": "Proceeding with caution without stopping is the rule for a flashing yellow signal, not a flashing red signal."
           },
           {
             "optionIndex": 2,
-            "option": "A green light",
-            "explanation": "A dark signal displays no green indication; the handbook's permission to proceed on green applies only to a displayed steady green light. The precise outage rule still requires direct official confirmation."
+            "option": "Treat the signal as a steady green light",
+            "explanation": "A flashing red signal requires a stop and does not grant the right to proceed as a steady green signal would."
           }
         ],
-        "manualReviewReason": "No explicit dark/inoperative-signal rule was found in the retrieved official Texas DPS handbook, and the live Texas DPS host timed out from this environment."
+        "needsManualReview": false
       },
       {
         "q": "Texas minimum tyre tread depth is:",
