@@ -9,16 +9,24 @@ question, option and explanation live. Tabs:
   - rules   : Verkehrsregeln / Driving Rules
   - safety  : Verkehrssicherheit / Road Safety
 Timed Mock Exam + Review Wrong Answers added. JS kept OUTSIDE the f-string.
-Reuses COMMON_CSS + AdSense Auto-ads.
+Reuses COMMON_CSS and the ad-free quiz pattern.
 """
-import os, json
+import os, json, html
+
+
+def prerender_question(question, bilingual=False):
+    stem_key = "q_de" if bilingual else "q"
+    options_key = "options_de" if bilingual else "options"
+    stem = html.escape(str(question[stem_key]))
+    options = "".join(
+        f'<button class="opt" type="button" disabled>{html.escape(str(option))}</button>'
+        for option in question[options_key]
+    )
+    return f'<div class="q-text" id="q1">1. {stem}</div>', options
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "de")
 os.makedirs(OUT, exist_ok=True)
-
-PUB = "ca-pub-7503096549502749"
-ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
 
 COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
 <div class="card" style="margin-top:24px;">
@@ -299,6 +307,7 @@ def build_data(de):
 
 def page_html(de):
     data = build_data(de)
+    first_question_html, first_options_html = prerender_question(data["full"][0], bilingual=True)
     nfull = len(data["full"]); nsigns = len(data["signs"]); nrules = len(data["rules"]); nsafety = len(data["safety"])
     title = "Germany Fahrschule Theoriepruefung - Free Driving Theory Test (DE/EN) | DriveReady Hub"
     desc = ("Free Germany driving theory test (Fahrschule) practice with " + str(nsigns) + "+" + str(nrules) + "+" + str(nsafety) + " questions. "
@@ -317,7 +326,6 @@ def page_html(de):
 <meta name="robots" content="noindex,follow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="google-adsense-account" content="{PUB}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -336,7 +344,6 @@ def page_html(de):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:url" content="{canonical}">
 <meta name="twitter:image" content="https://drivereadyhub.com/og-image.png">
-{ADSENSE}
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <style>{COMMON_CSS}</style>
 </head>
@@ -373,10 +380,10 @@ def page_html(de):
     <div class="card">
       <div class="meta">
         <span class="badge" id="tabBadge">Vollstaendige Pruefung</span>
-        <span id="qProg"></span>
+        <span id="qProg">1 / {nfull}</span>
       </div>
-      <div id="qHolder"></div>
-      <div id="opts"></div>
+      <div id="qHolder">{first_question_html}</div>
+      <div id="opts">{first_options_html}</div>
       <div class="nav">
         <button class="act ghost" id="prevBtn">← Zurueck</button>
         <button class="act" id="nextBtn">Weiter →</button>

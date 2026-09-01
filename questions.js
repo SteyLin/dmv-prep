@@ -1116,15 +1116,21 @@ window.QUESTIONS = {
     "source": "Official DE Driver Manual (public domain)",
     "questions": [
       {
-        "q": "In a Delaware school zone, what is the maximum speed limit when children are present?",
+        "q": "Where 20 mph regulatory signs are posted at a Delaware school zone, what speed applies during the time or condition stated on the sign, such as when children are present or warning lights flash?",
         "options": [
           "25 mph",
           "15 mph",
           "20 mph"
         ],
         "answer": 2,
-        "ref": "DE Handbook - SPEED / Speed Limits",
-        "explanation": "In Delaware school zones, the maximum permitted speed when children are present is 20 mph, as set out in the state's official speed limit rules for active child areas."
+        "ref": "Delaware General Assembly — § 4169(a)(3)",
+        "explanation": "The 20 mph limit applies where regulatory signs post that limit and state the active time or condition, which may include children being present or warning lights flashing.",
+        "officialSourceUrl": "https://delcode.delaware.gov/title21/c041/sc08/index.html#4169",
+        "officialSourceTitle": "Delaware Code, Title 21, Chapter 41, Subchapter VIII",
+        "officialSourceSection": "§ 4169(a)(3)",
+        "officialEvidence": "20 miles per hour at all school zones where 20 mph regulatory signs are posted and state the time periods or conditions during which the speed limit is in effect; such conditions may include when children are present or while 1 or more warning lights flash;",
+        "lastVerified": "2026-09-01",
+        "needsManualReview": false
       },
       {
         "q": "In Delaware, what is the maximum speed limit on two-lane roads only?",
@@ -1281,26 +1287,38 @@ window.QUESTIONS = {
         "explanation": "Pedestrians using a guide dog or white cane have absolute right-of-way; honking may startle and confuse them."
       },
       {
-        "q": "For an adult driver in Delaware, what BAC (blood alcohol concentration) level is conclusive proof of being 'under the influence'?",
+        "q": "For an adult driver in Delaware, at what alcohol concentration is it unlawful to drive under the per-se BAC rule?",
         "options": [
-          ".05 or above",
-          ".10 or above",
-          ".08 or above"
+          "0.05 or more",
+          "0.10 or more",
+          "0.08 or more"
         ],
         "answer": 2,
-        "ref": "DE Handbook - Drinking And Blood Alcohol Concentration",
-        "explanation": "In Delaware, a BAC of .08 or above is conclusive proof the driver is under the influence."
+        "ref": "Delaware General Assembly — § 4177(a)(4)",
+        "explanation": "Delaware law separately prohibits driving when the person's alcohol concentration is 0.08 or more; it is not merely phrased as conclusive proof of another offense.",
+        "officialSourceUrl": "https://delcode.delaware.gov/title21/c041/sc09/index.html#4177",
+        "officialSourceTitle": "Delaware Code, Title 21, Chapter 41, Subchapter IX",
+        "officialSourceSection": "§ 4177(a)(4)",
+        "officialEvidence": "When the person’s alcohol concentration is .08 or more;",
+        "lastVerified": "2026-09-01",
+        "needsManualReview": false
       },
       {
-        "q": "For drivers under 21, what is the zero tolerance BAC threshold?",
+        "q": "For a Delaware driver under 21, what alcohol concentration in blood or breath is per-se evidence that the person consumed alcoholic liquor?",
         "options": [
-          ".08",
-          ".05",
-          ".02"
+          "0.08 or more",
+          "0.05 or more",
+          "0.02 or more"
         ],
         "answer": 2,
-        "ref": "DE Handbook - Drinking And Blood Alcohol Concentration (Zero Tolerance)",
-        "explanation": "For drivers under 21, a .02 BAC leads to license revocation under the zero tolerance law."
+        "ref": "Delaware General Assembly — § 4177L(b)",
+        "explanation": "For a driver under 21, an alcohol concentration of 0.02 or more is per-se evidence of alcohol consumption. This wording does not claim that a lower reading is categorically lawful.",
+        "officialSourceUrl": "https://delcode.delaware.gov/title21/c041/sc09/index.html#4177L",
+        "officialSourceTitle": "Delaware Code, Title 21, Chapter 41, Subchapter IX",
+        "officialSourceSection": "§ 4177L(b)",
+        "officialEvidence": "Evidence that there was at the time of the test an alcohol concentration of .02 or more in that person’s blood or breath is per se evidence that the person had consumed alcoholic liquor.",
+        "lastVerified": "2026-09-01",
+        "needsManualReview": false
       },
       {
         "q": "For a driver operating a commercial motor vehicle (CMV), what BAC level counts as 'under the influence'?",
@@ -1780,10 +1798,10 @@ window.QUESTIONS = {
         "answer": 2,
         "ref": "FL Handbook - §5.15 Stop Signs / 4-Way Stop",
         "explanation": "Florida's official handbook states the tie rule directly: when multiple vehicles arrive at a four-way stop at the same time, the driver on the left yields to the driver on the right. The keyed option is exact in substance.",
-        "officialSourceUrl": "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf",
-        "officialSourceTitle": "Official Florida Driver License Handbook",
-        "officialSourceSection": "Traffic signal power outage / four-way-stop procedure",
-        "lastVerified": "2026-08-12",
+        "officialSourceUrl": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.123.html",
+        "officialSourceTitle": "Florida Statutes — §316.123 Vehicle entering stop or yield intersection",
+        "officialSourceSection": "Section 316.123(2)(b) — Four-way stop intersection",
+        "lastVerified": "2026-09-01",
         "needsManualReview": false,
         "whyOtherChoicesAreWrong": [
           {
@@ -1964,15 +1982,21 @@ window.QUESTIONS = {
         "explanation": "Fluorescent yellow-green is the high-emphasis warning for school, pedestrian, and bicycle activity."
       },
       {
-        "q": "What is the penalty if a driver under 21 has a breath or blood alcohol level (BAL) of .02 or higher?",
+        "q": "For a first violation, what happens if a Florida driver under 21 drives or is in actual physical control of a motor vehicle with a blood- or breath-alcohol level of 0.02 or higher?",
         "options": [
-          "License suspended for 6 months",
-          "30-day suspension",
-          "1 year in jail"
+          "Driving privilege suspended for 6 months",
+          "Driving privilege suspended for 30 days",
+          "Mandatory 1 year in jail"
         ],
         "answer": 0,
-        "ref": "FL Handbook - §4.5 Zero Tolerance",
-        "explanation": "For a driver under 21, a BAL of .02 or higher automatically suspends the driving privilege for 6 months."
+        "ref": "Florida Legislature — § 322.2616(2)(b)1.b",
+        "explanation": "Florida law provides a six-month driving-privilege suspension for a first under-21 violation at 0.02 or higher; a prior suspension under this section changes the period to one year.",
+        "officialSourceUrl": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0322/Sections/0322.2616.html",
+        "officialSourceTitle": "The 2026 Florida Statutes, Title XXIII, Chapter 322",
+        "officialSourceSection": "§ 322.2616(2)(b)1.b",
+        "officialEvidence": "The driver was under the age of 21 and was driving or in actual physical control of a motor vehicle while having a blood-alcohol or breath-alcohol level of 0.02 or higher; and the person’s driving privilege is suspended for a period of 6 months for a first violation, or for a period of 1 year if his or her driving privilege has been previously suspended as provided in this section for driving or being in actual physical control of a motor vehicle with a blood-alcohol or breath-alcohol level of 0.02 or higher.",
+        "lastVerified": "2026-09-01",
+        "needsManualReview": false
       },
       {
         "q": "If a driver under 21 has a BAL of .05 or higher, what is required?",
@@ -3987,7 +4011,7 @@ window.QUESTIONS = {
         ],
         "answer": 1,
         "ref": "AZ Driver Manual - Name and Address Change",
-        "explanation": "A name or address update requires prompt agency notice, and the ten-day period fulfills the exact stipulated deadline unlike longer intervals."
+        "explanation": "Arizona requires drivers to report a name or address change to MVD within 10 days."
       },
       {
         "q": "At what minimum age may a person in Arizona be issued a graduated (Class G) instruction permit?",
@@ -4463,15 +4487,21 @@ window.QUESTIONS = {
         "explanation": "In Arizona, both graduated and operator instruction permits are valid for 12 months from the date they are issued to new drivers."
       },
       {
-        "q": "Arizona's Graduated (Class G) license is issued to an applicant who is at least 16 but less than 18 and requires the applicant to have held an Arizona instruction permit for at least:",
+        "q": "Arizona generally requires a Class G applicant under 18 to have held a valid instruction permit for at least how long, unless the applicant has a currently valid driver license issued by another jurisdiction?",
         "options": [
           "3 months",
           "1 year",
           "6 months"
         ],
         "answer": 2,
-        "ref": "AZ Driver Manual - Graduated License (Class G)",
-        "explanation": "For Arizona's Graduated (Class G) license, applicants 16 to under 18 must hold an instruction permit for at least 6 months per the AZ Driver Manual - Graduated License (Class G)."
+        "ref": "Arizona State Legislature — § 28-3174(A)(2)",
+        "explanation": "The general permit-holding period is at least six months. Arizona law exempts an applicant who has a currently valid driver license issued by another jurisdiction.",
+        "officialSourceUrl": "https://www.azleg.gov/ars/28/03174.htm",
+        "officialSourceTitle": "Arizona Revised Statutes, Title 28",
+        "officialSourceSection": "§ 28-3174(A)(2)",
+        "officialEvidence": "The person has a valid instruction permit issued pursuant to this article and the person has held the instruction permit for at least six months, except that this requirement does not apply to a person who has a currently valid driver license issued by another jurisdiction.",
+        "lastVerified": "2026-09-01",
+        "needsManualReview": false
       },
       {
         "q": "Arizona's Travel ID (REAL ID compliant credential) costs $25 for first issuance and renewals and is generally valid for:",
@@ -4686,7 +4716,7 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "AR Study Guide - Intermediate License",
-        "explanation": "For the Intermediate License, the supplied span of 16 and 18 years of age fulfills the condition of being the restricted issuance range per the guide."
+        "explanation": "The Arkansas Intermediate License applies to drivers who are at least 16 but under 18 years old."
       },
       {
         "q": "A Class D (non-restricted) license in Arkansas is issued to persons:",
@@ -5460,9 +5490,26 @@ window.QUESTIONS = {
           "The speed of the fastest car",
           "Is safe for current conditions"
         ],
-        "answer": 1,
-        "ref": "CA Driver Handbook - Speed Limits (Basic Speed Law)",
-        "explanation": "California's Basic Speed Law states you may never drive faster than the speed of the fastest car, per the CA Driver Handbook's Basic Speed Law section."
+        "answer": 2,
+        "ref": "California Driver's Handbook — Manage Your Speed: Basic Speed Law",
+        "explanation": "California's Basic Speed Law requires you to drive no faster than is safe for the current road, weather, visibility, pedestrian, bicycle, and traffic conditions, even when the posted limit is higher.",
+        "officialSourceUrl": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont2/",
+        "officialSourceTitle": "Section 8: Safe Driving (Continued) — California DMV",
+        "officialSourceSection": "Manage Your Speed — Basic Speed Law",
+        "lastVerified": "2026-09-01",
+        "whyOtherChoicesAreWrong": [
+          {
+            "optionIndex": 0,
+            "option": "The posted limit, even in a storm",
+            "explanation": "A posted limit is a maximum for suitable conditions; a storm can require a lower safe speed."
+          },
+          {
+            "optionIndex": 1,
+            "option": "The speed of the fastest car",
+            "explanation": "Another driver’s speed does not determine what is safe or lawful for your vehicle and the current conditions."
+          }
+        ],
+        "needsManualReview": false
       },
       {
         "q": "Unless otherwise posted, what is the maximum speed limit on most California highways?",
@@ -13393,15 +13440,21 @@ window.QUESTIONS = {
         "explanation": "If your license is lost or destroyed you must pay a $10 fee and present proper identification."
       },
       {
-        "q": "At what minimum age may a Traffic Education Learner License (TELL) be obtained?",
+        "q": "At what minimum age may Montana issue a learner license to a person who has successfully completed or is successfully participating in an approved traffic education course?",
         "options": [
           "16 years",
           "14 1/2 years",
           "15 years"
         ],
         "answer": 1,
-        "ref": "MT Manual - Ch.1 GDL Program (Instruction Permits)",
-        "explanation": "A teenager may obtain a TELL as early as age 14 1/2 if participating in or having completed a state-approved traffic education program."
+        "ref": "Montana Legislature — § 61-5-106(2)",
+        "explanation": "Montana may issue this learner license at age 14 1/2 when the applicant has completed or is participating in an approved traffic education course.",
+        "officialSourceUrl": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0050/part_0010/section_0060/0610-0050-0010-0060.html",
+        "officialSourceTitle": "Montana Code Annotated 2025, Title 61",
+        "officialSourceSection": "§ 61-5-106(2)",
+        "officialEvidence": "The department may issue a learner license, which is valid for 1 year from the date of issuance, to any person who is at least 14 1/2 years of age and who has successfully completed or is successfully participating in a traffic education course approved by the department and the superintendent of public instruction",
+        "lastVerified": "2026-09-01",
+        "needsManualReview": false
       },
       {
         "q": "Under the Graduated Driver Licensing program, how many hours of supervised driving (including night hours) are required?",
@@ -14221,7 +14274,7 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "NC Handbook - Parking",
-        "explanation": "On a downhill slope with a curb, the wheel orientation must be towards the curb, so the provided correct choice fulfills the exact query."
+        "explanation": "When parking downhill beside a curb, turn the front wheels toward the curb so the curb can help stop the vehicle if it rolls."
       },
       {
         "q": "How close to a fire hydrant cannot be parked in NC?",
@@ -15955,7 +16008,7 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "NH Manual - PART NINE: Speed limits",
-        "explanation": "Within a business or urban residence district, the permitted top speed of 30 MPH aligns with the specified limit in the query."
+        "explanation": "The listed maximum for a New Hampshire business or urban residence district is 30 MPH unless a different limit is posted."
       },
       {
         "q": "The maximum speed limit in a rural residence district is:",
@@ -15966,7 +16019,7 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "NH Manual - PART NINE: Speed limits",
-        "explanation": "Rural residence districts have a maximum speed limit of 35 MPH, which is the value that meets the condition of this speed limit query."
+        "explanation": "The listed maximum for a New Hampshire rural residence district is 35 MPH unless a different limit is posted."
       },
       {
         "q": "The maximum speed limit on all other areas, including interstate highways not otherwise posted, is:",
@@ -15977,7 +16030,7 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "NH Manual - PART NINE: Speed limits",
-        "explanation": "All other areas, including unposted interstate highways, have a maximum speed limit of 55 MPH, which aligns with the requirement of this speed limit query."
+        "explanation": "The listed maximum for other New Hampshire areas, including an interstate not otherwise posted, is 55 MPH."
       },
       {
         "q": "The minimum speed you may drive on a NH interstate highway (unless conditions are unsafe) is:",
@@ -16010,7 +16063,7 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "NH Manual - PART TEN: Illegal parking",
-        "explanation": "Parking within 15 feet of a fire hydrant is prohibited, which is the distance that satisfies the condition of this parking regulation query."
+        "explanation": "Keeping at least 15 feet from a fire hydrant leaves emergency crews room to reach and use it."
       },
       {
         "q": "Hydroplaning on most vehicles begins at about what speed?",
@@ -16726,7 +16779,7 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "NM Manual - Driver License Renewal",
-        "explanation": "New Mexico driver licenses have validity periods of either 4 or 8 years, which is the duration that meets the requirement of this driver license query."
+        "explanation": "New Mexico offers driver licenses with either a four-year or an eight-year validity period, depending on the selected term and eligibility."
       },
       {
         "q": "When may you renew your New Mexico driver license?",
@@ -16858,7 +16911,7 @@ window.QUESTIONS = {
         ],
         "answer": 0,
         "ref": "NM Manual - Traffic Signs (Work Area Signs)",
-        "explanation": "Work area and construction signs are generally orange in color, which is the hue that fits the condition of this traffic sign query."
+        "explanation": "Orange signs identify temporary traffic-control conditions such as road work and construction areas."
       },
       {
         "q": "A reflective orange triangle on the rear of a vehicle indicates:",
@@ -16880,7 +16933,7 @@ window.QUESTIONS = {
         ],
         "answer": 2,
         "ref": "NM Manual - Traffic Signs (Destination Signs)",
-        "explanation": "Destination guide signs are typically green or brown with white lettering, which is the color scheme that meets the requirement of this traffic sign query."
+        "explanation": "Green guide signs commonly show directions and destinations, while brown signs identify recreational or cultural destinations; both use light-colored lettering."
       },
       {
         "q": "Service signs (rest areas, gas, hospitals) are what color?",
@@ -16891,7 +16944,7 @@ window.QUESTIONS = {
         ],
         "answer": 1,
         "ref": "NM Manual - Traffic Signs (Service Signs)",
-        "explanation": "Service signs for rest areas, gas stations and hospitals are blue with white letters or symbols, which is the color scheme that satisfies this traffic sign query."
+        "explanation": "Blue signs with white letters or symbols direct drivers to services such as fuel, hospitals, and rest areas."
       },
       {
         "q": "A dashed yellow line between opposing lanes means:",
@@ -16913,7 +16966,7 @@ window.QUESTIONS = {
         ],
         "answer": 1,
         "ref": "NM Manual - Pavement Markings",
-        "explanation": "Two solid yellow lines between traffic lanes indicate neither side may pass, which is the meaning that fits the condition of this pavement marking query."
+        "explanation": "Two solid yellow center lines prohibit passing in both directions; drivers may cross only where a separate rule specifically permits it."
       },
       {
         "q": "A dashed white line between lanes of traffic means:",
@@ -19706,10 +19759,10 @@ window.QUESTIONS = {
         "answer": 0,
         "ref": "TX Child Safety",
         "explanation": "Texas DPS says a child under 8 must be secured in a federally approved child car seat unless the child is more than 4 feet 9 inches tall. Option 0 captures the age-or-height endpoint, though 'more than 4'9\" tall' would track the handbook more exactly than simply '4'9\" tall.'",
-        "officialSourceUrl": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf",
-        "officialSourceTitle": "Texas Driver Handbook",
-        "officialSourceSection": "Chapter 10: How Alcohol and Drugs Affect the Ability to Drive — Safety Belts",
-        "lastVerified": "2026-08-12",
+        "officialSourceUrl": "https://tcss.legis.texas.gov/resources/TN/htm/TN.545.htm#545.412",
+        "officialSourceTitle": "Texas Transportation Code — Chapter 545",
+        "officialSourceSection": "Section 545.412(a) — Child Passenger Safety Seat Systems; Offense",
+        "lastVerified": "2026-09-01",
         "needsManualReview": false,
         "whyOtherChoicesAreWrong": [
           {

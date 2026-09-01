@@ -235,18 +235,54 @@ AU = {
             "title": "Alcohol & Drugs / Hazard Perception",
             "blurb": "BAC limits, drug driving, fatigue, and spotting hazards early.",
             "questions": [
-                {"q": "The legal blood alcohol concentration (BAC) limit for a fully licensed driver is:",
-                 "options": ["0.05", "0.00", "0.08"],
-                 "answer": 0, "ref": "Alcohol limits",
-                 "explanation": "Most full licence holders must stay at or below 0.05 BAC."},
-                {"q": "Learner (L) and provisional (P1/P2) drivers must have a BAC of:",
-                 "options": ["0.00 (zero)", "0.05", "0.02"],
-                 "answer": 0, "ref": "Alcohol limits",
-                 "explanation": "Learner and provisional drivers must have no alcohol in their system  -  a zero limit applies."},
-                {"q": "Drivers of buses, taxis and other commercial vehicles have a BAC limit of:",
-                 "options": ["0.02", "0.05", "0.00"],
-                 "answer": 0, "ref": "Alcohol limits",
-                 "explanation": "Professional drivers must stay at or below 0.02 BAC."},
+                {'q': 'In NSW, what BAC must a full unrestricted licence holder stay under?',
+                 'options': ['Under 0.05', '0.05 or below', '0.08'],
+                 'answer': 0,
+                 'ref': 'NSW Government — Alcohol limits, drugs and medicines',
+                 'explanation': 'NSW requires a full unrestricted licence holder to stay under 0.05; a reading of exactly 0.05 is not '
+                                'below the limit.',
+                 'officialSourceUrl': 'https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/safe-driving/alcohol-and-drugs',
+                 'officialSourceTitle': 'NSW Government — Alcohol limits, drugs and medicines',
+                 'officialSourceSection': 'High-risk sample evidence',
+                 'officialEvidence': 'Full (unrestricted) licence (C) or (R)\n'
+                                     'Fully licensed driver from interstate or overseas\n'
+                                     'Under 0.05',
+                 'lastVerified': '2026-09-01',
+                 'needsManualReview': False},
+                {'q': 'In NSW, what BAC applies to learner, P1, and P2 drivers?',
+                 'options': ['0.00 (zero)', '0.05', '0.02'],
+                 'answer': 0,
+                 'ref': 'NSW Government — Alcohol limits, drugs and medicines',
+                 'explanation': 'NSW applies a zero BAC limit to learner, P1, and P2 drivers.',
+                 'officialSourceUrl': 'https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/safe-driving/alcohol-and-drugs',
+                 'officialSourceTitle': 'NSW Government — Alcohol limits, drugs and medicines',
+                 'officialSourceSection': 'High-risk sample evidence',
+                 'officialEvidence': 'The legal limit depends on your driver licence or vehicle type:\n'
+                                     'Driver licence or vehicle typeBlood Alcohol Concentration (BAC)\n'
+                                     'Learner (L)\n'
+                                     'Provisional P1\n'
+                                     'Provisional P2\n'
+                                     '0',
+                 'lastVerified': '2026-09-01',
+                 'needsManualReview': False},
+                {'q': 'In NSW, what BAC applies when driving a public passenger vehicle, a listed heavy vehicle, or a dangerous-goods '
+                      'vehicle?',
+                 'options': ['Under 0.02', '0.02 or below', '0.05'],
+                 'answer': 0,
+                 'ref': 'NSW Government — Alcohol limits, drugs and medicines',
+                 'explanation': 'NSW requires drivers in the listed public-passenger, heavy-vehicle, and dangerous-goods categories to '
+                                'stay under 0.02.',
+                 'officialSourceUrl': 'https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/safe-driving/alcohol-and-drugs',
+                 'officialSourceTitle': 'NSW Government — Alcohol limits, drugs and medicines',
+                 'officialSourceSection': 'High-risk sample evidence',
+                 'officialEvidence': 'Public passenger vehicles (for example, buses, coaches, taxis, rideshare vehicles and '
+                                     'chauffeur‑driven hire cars)\n'
+                                     'Heavy vehicles with a gross vehicle mass (GVM) over 13.9 tonnes\n'
+                                     'Vehicle and trailer combinations with a gross combined mass (GCM) over 13.9 tonnes\n'
+                                     'Dangerous goods vehicles\n'
+                                     'Under 0.02',
+                 'lastVerified': '2026-09-01',
+                 'needsManualReview': False},
                 {"q": "Driving with a BAC over the legal limit is:",
                  "options": ["A criminal offence with heavy penalties", "A minor issue", "Allowed if you feel fine"],
                  "answer": 0, "ref": "Alcohol limits",

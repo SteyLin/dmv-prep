@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,follow">
 <title>Georgia DMV Practice Test (GA) — Free GA Permit & License Prep | DriveReady Hub</title>
 <meta name="description" content="Free Georgia (GA) DMV practice test with 50 questions based on Georgia driver-handbook topics. Study, answer, and check explanations — 100% free.">
-<meta name="google-adsense-account" content="ca-pub-7503096549502749">
 <link rel="canonical" href="https://drivereadyhub.com/dmv/ga/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -24,7 +23,6 @@
 <meta name="twitter:description" content="Free Georgia (GA) DMV practice test with 50 questions based on Georgia driver-handbook topics. Study, answer, and check explanations — 100% free.">
 <meta name="twitter:url" content="https://drivereadyhub.com/dmv/ga/">
 <meta name="twitter:image" content="https://drivereadyhub.com/og-image.png">
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Georgia DMV Practice Test (GA) — Free GA Permit & License Prep | DriveReady Hub", "url": "https://drivereadyhub.com/dmv/ga/", "about": {"@type": "Thing", "name": "Driver's license permit practice test"}, "citation": ["https://dds.georgia.gov/dds-drivers-manual-2023-2024", "https://dds.georgia.gov/testing-and-training/test-and-exams-information"], "publisher": {"@type": "Organization", "name": "DriveReady Hub", "url": "https://drivereadyhub.com"}}</script>
 <style>
   :root{
@@ -64,6 +62,10 @@
   .opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:700;}
   .opt:disabled{cursor:default;}
   .explain{background:var(--explain);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:.9rem;color:var(--muted);line-height:1.5;}
+  .answer-source{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.82rem;line-height:1.55;}
+  .answer-source a{font-weight:800;overflow-wrap:anywhere;}
+  .why-list{margin:10px 0 0 18px;display:grid;gap:7px;}
+  .why-list li{padding-left:2px;}
   .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;}
   .act{background:var(--accent);color:#fff;border:none;padding:13px 24px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:.12s;}
   .act:hover{filter:brightness(.92);}
@@ -93,6 +95,16 @@
   .fact-list{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none;}
   .fact-list li{border-left:3px solid var(--accent);background:var(--explain);border-radius:8px;padding:11px 13px;color:var(--muted);font-size:.88rem;line-height:1.55;}
   .fact-list a{font-weight:800;white-space:nowrap;}
+  .pilot-guide{margin-top:24px;}
+  .pilot-guide>h2{font-size:1.55rem;margin-bottom:8px;}
+  .pilot-guide-intro{color:var(--muted);margin-bottom:22px;line-height:1.7;}
+  .pilot-guide-section{padding:18px 0;border-top:1px solid var(--line);}
+  .pilot-guide-section h2{font-size:1.18rem;margin-bottom:9px;}
+  .pilot-guide-section p,.pilot-guide-section li{color:var(--muted);line-height:1.72;margin-bottom:9px;}
+  .pilot-guide-section ul{margin:8px 0 0 20px;}
+  .guide-sources{display:inline-flex;gap:7px;flex-wrap:wrap;margin-left:4px;font-size:.78rem;}
+  .guide-sources a{font-weight:800;}
+  .guide-reviewed{border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:.84rem;line-height:1.65;}
   @media(max-width:720px){.resource-links,.topic-grid{grid-template-columns:1fr;}}
 </style>
 </head>
@@ -124,10 +136,10 @@
     <div class="card">
       <div class="meta">
         <span class="badge" id="stateBadge">Georgia (GA DDS)</span>
-        <span id="qProg"></span>
+        <span id="qProg">1 / 50</span>
       </div>
-      <div id="qHolder"></div>
-      <div id="opts"></div>
+      <div id="qHolder"><div class="q-text" id="q1">1. In Georgia, what is the general maximum speed limit allowed on interstate highways?</div></div>
+      <div id="opts"><button class="opt" type="button" disabled>55 mph</button><button class="opt" type="button" disabled>65 mph</button><button class="opt" type="button" disabled>75 mph</button></div>
       <div class="nav">
         <button class="act ghost" id="prevBtn">← Back</button>
         <button class="act" id="nextBtn">Next →</button>
@@ -211,7 +223,7 @@
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/question-methodology" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/question-methodology" style="color:var(--muted);text-decoration:none;">Editorial Method</a>
     <span style="margin:0 8px;">·</span>
     <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>
@@ -239,6 +251,29 @@ function startTimer(){ clearInterval(timerId); timeLeft = QS.length*60; timeBox.
   timerId=setInterval(function(){ timeLeft--; timeBox.textContent='⏱ '+fmt(timeLeft); if(timeLeft<=0){ clearInterval(timerId); finish(); } },1000); }
 function stopTimer(){ clearInterval(timerId); timeBox.style.display='none'; }
 
+function appendFeedback(container,q){
+  if(!q || !q.explanation) return;
+  const ex=document.createElement('div'); ex.className='explain';
+  const lead=document.createElement('div'); lead.textContent='💡 '+q.explanation; ex.appendChild(lead);
+  if(Array.isArray(q.whyOtherChoicesAreWrong) && q.whyOtherChoicesAreWrong.length){
+    const ul=document.createElement('ul'); ul.className='why-list';
+    q.whyOtherChoicesAreWrong.forEach(function(item){
+      const li=document.createElement('li');
+      li.textContent=(item.option ? item.option+': ' : '')+(item.explanation||'');
+      ul.appendChild(li);
+    });
+    ex.appendChild(ul);
+  }
+  if(q.officialSourceUrl){
+    const src=document.createElement('div'); src.className='answer-source';
+    const label=document.createElement('span');
+    label.textContent='Official source: '+(q.officialSourceTitle||'Official state source')+(q.officialSourceSection?' — '+q.officialSourceSection:'')+' · ';
+    const link=document.createElement('a'); link.href=q.officialSourceUrl; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='Open source ↗';
+    src.appendChild(label); src.appendChild(link); ex.appendChild(src);
+  }
+  container.appendChild(ex);
+}
+
 function render(){
   const q=QS[idx];
   document.getElementById('qProg').textContent=(idx+1)+' / '+QS.length;
@@ -257,7 +292,7 @@ function render(){
     b.onclick=function(){ choose(i); };
     opts.appendChild(b);
   });
-  if(answered[idx] && q.explanation){ const ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='💡 '+q.explanation; opts.appendChild(ex); }
+  if(answered[idx]) appendFeedback(opts,q);
   document.getElementById('prevBtn').disabled = idx===0;
   document.getElementById('nextBtn').textContent = (idx===QS.length-1)?'Finish ✓':'Next →';
 }
@@ -307,7 +342,7 @@ function reviewMode(wl){
       if(i===item.a && i!==q.answer) b.classList.add('wrong');
       b.disabled=true; opts.appendChild(b);
     });
-    const ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='💡 '+q.explanation; opts.appendChild(ex);
+    appendFeedback(opts,q);
     document.getElementById('prevBtn').style.display='none';
     document.getElementById('nextBtn').textContent='Next →';
     document.getElementById('nextBtn').onclick=function(){ if(item.a===q.answer) rcorrect++; r++; showR(); };

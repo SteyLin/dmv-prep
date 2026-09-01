@@ -234,10 +234,20 @@ IE = {
             "title": "Alcohol, Drugs & Hazard Perception",
             "blurb": "BAC limits, drug driving, fatigue, penalty points and spotting hazards.",
             "questions": [
-                {"q": "The legal blood alcohol concentration (BAC) limit for a fully licensed driver is:",
-                 "options": ["0.05", "0.00", "0.08"],
-                 "answer": 0, "ref": "Alcohol limits",
-                 "explanation": "Most full licence holders must stay at or below a BAC of 0.05."},
+                {'q': 'What BAC must an ordinary fully licensed driver in Ireland remain below?',
+                 'options': ['Below 0.05 (50 mg per 100 ml of blood)', '0.05 or below', '0.08'],
+                 'answer': 0,
+                 'ref': 'Road Safety Authority — Rules of the Road',
+                 'explanation': 'The ordinary limit is 50 mg per 100 ml of blood; enforcement penalties begin at that value, so the '
+                                'driver must remain below 0.05.',
+                 'officialSourceUrl': 'https://www.rsa.ie/docs/default-source/road-safety/r1---rules-of-the-road/rules-of-the-road.pdf?sfvrsn=e0334acb_23',
+                 'officialSourceTitle': 'Road Safety Authority — Rules of the Road (law reflected as at 1 March 2025)',
+                 'officialSourceSection': 'High-risk sample evidence',
+                 'officialEvidence': 'If a driver is tested and their BAC is between 50mg and 80mg, the driver will be served an '
+                                     'on-the-spot fixed penalty notice, receive a fine of €200 and an immediate 3 month '
+                                     'disqualification.',
+                 'lastVerified': '2026-09-01',
+                 'needsManualReview': False},
                 {"q": "Learner (L) and novice (N) drivers must have a BAC of:",
                  "options": ["0.02", "0.05", "0.00"],
                  "answer": 0, "ref": "Alcohol limits",

@@ -22,8 +22,6 @@
 <meta name="twitter:title" content="DriveReady Hub — Free Driving Theory Tests Worldwide | Practice Permit & License Exams">
 <meta name="twitter:description" content="Free driving theory tests, driver's license exams, and permit practice for multiple countries. Official-style practice tests, driver guides, and car tools for drivers worldwide.">
 <meta name="twitter:url" content="https://drivereadyhub.com/">
-<meta name="google-adsense-account" content="ca-pub-7503096549502749">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7503096549502749" crossorigin="anonymous"></script>
 <style>
   :root{
     --bg:#f7f9fc; --card:#ffffff; --ink:#1f2933; --muted:#6b7280;
@@ -191,6 +189,9 @@
   .pophead{margin-top:20px;}
   .popstrip{margin-bottom:28px;}
   .popchip{padding:8px 14px;background:transparent;}
+  .pilot-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;}
+  .pilot-links a{display:inline-flex;align-items:center;min-height:42px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:.84rem;font-weight:750;text-decoration:none;}
+  .pilot-links a:hover,.pilot-links a:focus-visible{border-color:var(--brand);color:var(--brand);outline:none;}
   .sections-row{gap:18px;}
   .section-card{border-radius:22px;padding:22px;min-height:164px;box-shadow:0 8px 26px rgba(15,23,42,.055);}
   .section-card .icon{width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.22rem;}
@@ -302,6 +303,16 @@
       </div>
     </div>
 
+    <nav class="pilot-links" aria-label="State practice tests">
+      <a href="/dmv/ca/">California DMV practice</a>
+      <a href="/dmv/tx/">Texas DPS practice</a>
+      <a href="/dmv/fl/">Florida Class E practice</a>
+      <a href="/dmv/ny/">New York permit practice</a>
+    </nav>
+    <nav class="pilot-links" aria-label="Featured safety guides">
+      <a href="/pages/road-signs">U.S. road signs and markings</a>
+      <a href="/pages/tools-recalls">Vehicle safety recall guide</a>
+    </nav>
     <div id="home">
       <div id="countryRow" class="sections-row"></div>
       <div id="homeDetail" class="home-detail hidden"></div>

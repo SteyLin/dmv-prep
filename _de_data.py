@@ -157,11 +157,27 @@ DE = {
                  "options_de":["50 km/h","30 km/h","70 km/h"],
                  "options_en":["50 km/h","30 km/h","70 km/h"],
                  "answer":0,"e_de":"Innerorts gilt ohne Zeichen Tempo 50.","e_en":"In built-up areas the default limit is 50 km/h unless signed."},
-                {"q_de":"Wie hoch ist die empfohlene Hoechstgeschwindigkeit ausserorts (Landstrasse)?",
-                 "q_en":"What is the recommended speed limit outside towns (country road)?",
-                 "options_de":["100 km/h","80 km/h","130 km/h"],
-                 "options_en":["100 km/h","80 km/h","130 km/h"],
-                 "answer":0,"e_de":"Ausserorts ohne Zeichen gilt Tempo 100 (Richtwert).","e_en":"Outside towns the default is 100 km/h (advisory) unless signed."},
+                {'q_de': 'Welche Höchstgeschwindigkeit gilt für Pkw außerhalb geschlossener Ortschaften, außer auf Autobahnen und den '
+                         'gesetzlich genannten getrennten oder mehrspurigen Straßen, sofern nichts anderes ausgeschildert ist?',
+                 'q_en': 'For a passenger car, what maximum speed applies outside built-up areas, apart from Autobahns and the '
+                         'statutory divided or multilane-road exceptions, unless signed otherwise?',
+                 'options_de': ['100 km/h', '80 km/h', '130 km/h'],
+                 'options_en': ['100 km/h', '80 km/h', '130 km/h'],
+                 'answer': 0,
+                 'e_de': 'Für Pkw gilt unter diesen Bedingungen eine gesetzliche Höchstgeschwindigkeit von 100 km/h; sie ist kein '
+                         'bloßer Richtwert.',
+                 'e_en': 'For passenger cars in this scope, 100 km/h is a legal maximum, not merely an advisory speed.',
+                 'officialSourceUrl': 'https://www.gesetze-im-internet.de/stvo_2013/__3.html',
+                 'officialSourceTitle': 'German Federal Ministry of Justice / Federal Office of Justice — StVO §3',
+                 'officialSourceSection': 'High-risk sample evidence',
+                 'officialEvidence': 'für Personenkraftwagen sowie für andere Kraftfahrzeuge mit einer zulässigen Gesamtmasse bis 3,5 '
+                                     't\n'
+                                     '100 km/h.\n'
+                                     'Diese Geschwindigkeitsbeschränkung gilt nicht auf Autobahnen (Zeichen 330.1) sowie auf anderen '
+                                     'Straßen mit Fahrbahnen für eine Richtung, die durch Mittelstreifen oder sonstige bauliche '
+                                     'Einrichtungen getrennt sind.',
+                 'lastVerified': '2026-09-01',
+                 'needsManualReview': False},
                 {"q_de":"Gibt es auf der Autobahn immer ein Tempolimit?",
                  "q_en":"Is there always a speed limit on the motorway?",
                  "options_de":["Nein, oft kein Limit, aber Richtwert 130 km/h","Immer 120 km/h","Immer 100 km/h"],

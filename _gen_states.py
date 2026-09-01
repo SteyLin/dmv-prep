@@ -2,11 +2,9 @@
 """
 Generates per-state static DMV practice pages under dmv/ so each state has its
 own indexable URL (e.g. /dmv/ny/) with shareable question anchors (/dmv/ny/#q5)
-and AdSense AUTO-ADS (page-level) for maximum revenue with zero slot-ID hassle.
+and keeps every interactive test page free of advertising requests.
 
-Uses AdSense Auto-ads: a single async client script in <head>. Google places
-and optimizes all ad units (in-content, anchor, sidebar) automatically. No
-manual data-ad-slot IDs required.
+Interactive test pages never load the AdSense runtime, including start, question, review, and result states.
 
 Does NOT touch any existing file. Only writes into dmv/.
 """
@@ -15,6 +13,17 @@ import html
 import json
 import os
 import re
+
+
+def prerender_question(question, bilingual=False):
+    stem_key = "q_en" if bilingual else "q"
+    options_key = "options_en" if bilingual else "options"
+    stem = html.escape(str(question[stem_key]))
+    options = "".join(
+        f'<button class="opt" type="button" disabled>{html.escape(str(option))}</button>'
+        for option in question[options_key]
+    )
+    return f'<div class="q-text" id="q1">1. {stem}</div>', options
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dmv")
@@ -32,12 +41,50 @@ if set(OFFICIAL) != set(STATES):
     missing = sorted(set(STATES) - set(OFFICIAL))
     extra = sorted(set(OFFICIAL) - set(STATES))
     raise RuntimeError(f"Official-source state mismatch; missing={missing}, extra={extra}")
-with open(os.path.join(ROOT, "index.html")) as f:
-    idx = f.read()
-m = re.search(r'ca-pub-\d+', idx)
-PUB = "ca-pub-7503096549502749"
-print("AdSense publisher:", PUB, "| states:", len(STATES))
 
+PILOT_KEYS = {"ca", "tx", "fl", "ny"}
+PILOT_EXPECTED_COUNTS = {"ca": 58, "tx": 54, "fl": 50, "ny": 85}
+PILOT_PAGE_LABELS = {
+    "ca": {"title": "California DMV Practice Test", "h1": "California DMV Practice", "description": "California DMV permit and license practice with official-source citations for every question."},
+    "tx": {"title": "Texas DPS Knowledge Test Practice", "h1": "Texas DPS Knowledge Practice", "description": "Texas DPS learner-license and road-law practice with official-source citations for every question."},
+    "fl": {"title": "Florida Class E Knowledge Test Practice", "h1": "Florida Class E Knowledge Practice", "description": "Florida Class E knowledge-test practice with FLHSMV-source citations for every question."},
+    "ny": {"title": "New York DMV Permit Practice Test", "h1": "New York DMV Permit Practice", "description": "New York DMV learner-permit practice with official-source citations for every question."},
+}
+PILOT_GUIDES_PATH = os.path.join(ROOT, "pilot_state_guides.json")
+PILOT_GUIDES = {}
+if os.path.exists(PILOT_GUIDES_PATH):
+    with open(PILOT_GUIDES_PATH) as f:
+        PILOT_GUIDES = json.load(f)
+    if set(PILOT_GUIDES) != PILOT_KEYS:
+        raise RuntimeError(f"Pilot guide keys must be exactly {sorted(PILOT_KEYS)}")
+
+REQUIRED_PROVENANCE_FIELDS = {
+    "officialSourceUrl", "officialSourceTitle", "officialSourceSection",
+    "lastVerified", "explanation", "whyOtherChoicesAreWrong",
+}
+
+def pilot_bank_ready(state_key, questions):
+    if state_key not in PILOT_KEYS or state_key not in PILOT_GUIDES:
+        return False
+    if len(questions) != PILOT_EXPECTED_COUNTS[state_key]:
+        return False
+    guide = PILOT_GUIDES[state_key]
+    if not guide.get("lastVerified") or not guide.get("sections") or not guide.get("officialResources"):
+        return False
+    for question in questions:
+        if question.get("needsManualReview") is not False:
+            return False
+        if any(question.get(field) in (None, "", []) for field in REQUIRED_PROVENANCE_FIELDS):
+            return False
+        wrong = question["whyOtherChoicesAreWrong"]
+        expected = {0, 1, 2} - {question.get("answer")}
+        if len(question.get("options", [])) != 3 or question.get("answer") not in {0, 1, 2}:
+            return False
+        if {item.get("optionIndex") for item in wrong} != expected:
+            return False
+        if any(item.get("option") != question["options"][item["optionIndex"]] or not item.get("explanation") for item in wrong):
+            return False
+    return True
 # Preserve the state-specific study guide already present in each tracked page.
 # These blocks contain the unique state facts added for AdSense originality.
 # Refuse to regenerate if even one block cannot be found; silently replacing
@@ -66,9 +113,6 @@ for state_key in STATES:
 if set(GUIDE_BLOCKS) != set(STATES):
     missing_guides = sorted(set(STATES) - set(GUIDE_BLOCKS))
     raise RuntimeError(f"Refusing to regenerate: missing preserved state guides for {missing_guides}")
-
-# Auto-ads: single script in <head>. Google handles all placement/optimization.
-ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
 
 COMMON_CSS = """
   :root{
@@ -108,6 +152,10 @@ COMMON_CSS = """
   .opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:700;}
   .opt:disabled{cursor:default;}
   .explain{background:var(--explain);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:.9rem;color:var(--muted);line-height:1.5;}
+  .answer-source{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.82rem;line-height:1.55;}
+  .answer-source a{font-weight:800;overflow-wrap:anywhere;}
+  .why-list{margin:10px 0 0 18px;display:grid;gap:7px;}
+  .why-list li{padding-left:2px;}
   .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;}
   .act{background:var(--accent);color:#fff;border:none;padding:13px 24px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:.12s;}
   .act:hover{filter:brightness(.92);}
@@ -137,6 +185,16 @@ COMMON_CSS = """
   .fact-list{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none;}
   .fact-list li{border-left:3px solid var(--accent);background:var(--explain);border-radius:8px;padding:11px 13px;color:var(--muted);font-size:.88rem;line-height:1.55;}
   .fact-list a{font-weight:800;white-space:nowrap;}
+  .pilot-guide{margin-top:24px;}
+  .pilot-guide>h2{font-size:1.55rem;margin-bottom:8px;}
+  .pilot-guide-intro{color:var(--muted);margin-bottom:22px;line-height:1.7;}
+  .pilot-guide-section{padding:18px 0;border-top:1px solid var(--line);}
+  .pilot-guide-section h2{font-size:1.18rem;margin-bottom:9px;}
+  .pilot-guide-section p,.pilot-guide-section li{color:var(--muted);line-height:1.72;margin-bottom:9px;}
+  .pilot-guide-section ul{margin:8px 0 0 20px;}
+  .guide-sources{display:inline-flex;gap:7px;flex-wrap:wrap;margin-left:4px;font-size:.78rem;}
+  .guide-sources a{font-weight:800;}
+  .guide-reviewed{border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:.84rem;line-height:1.65;}
   @media(max-width:720px){.resource-links,.topic-grid{grid-template-columns:1fr;}}
 """
 
@@ -180,12 +238,20 @@ def enrichment_html(state_key, full, questions):
         for label, url in resources
     )
     pilot_record = ""
-    if state_key in {"ca", "tx", "fl", "ny"}:
+    if state_key in PILOT_KEYS:
+        ready = pilot_bank_ready(state_key, questions)
+        reviewed = PILOT_GUIDES.get(state_key, {}).get("lastVerified", "August 12, 2026")
+        review_statement = (
+            f"All {len(questions)} questions include question-level official-source citations and wrong-choice explanations."
+            if ready else
+            "Question-level citations appear only on questions that have completed manual source review."
+        )
         pilot_record = f'''\n    <div class="editorial-record" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);line-height:1.65;">
       <p><strong>Prepared by:</strong> DriveReady Hub Editorial Team — a site process label, not a professional certification.</p>
-      <p><strong>Reviewed against official sources:</strong> The official agency, handbook, and test-information links below were checked in this release. Question-level citations appear only on questions that were manually verified.</p>
-      <p><strong>Last reviewed:</strong> August 12, 2026</p>
+      <p><strong>Reviewed against official sources:</strong> {review_statement}</p>
+      <p><strong>Last reviewed:</strong> {html.escape(reviewed)}</p>
       <p><strong>Sources:</strong> {resource_links}</p>
+      <p><strong>Editorial method:</strong> <a href="/pages/question-methodology">How questions are created and verified</a> · <a href="/pages/sources-update-policy">Sources and update policy</a></p>
       <p><strong>Report an error:</strong> <a href="mailto:hello@drivereadyhub.com">hello@drivereadyhub.com</a></p>
     </div>'''
     official_panel = f'''<section class="official-panel" aria-labelledby="official-{state_key}">
@@ -224,16 +290,71 @@ def enrichment_html(state_key, full, questions):
   </section>'''
     return official_panel, study_map
 
+def pilot_guide_html(state_key):
+    guide = PILOT_GUIDES.get(state_key)
+    if not guide:
+        return GUIDE_BLOCKS[state_key]
+    blocks = []
+    for section_index, section in enumerate(guide["sections"]):
+        heading = html.escape(section["heading"])
+        paragraphs = []
+        for paragraph in section.get("paragraphs", []):
+            links = " ".join(
+                f'<a href="{safe_url(url)}" target="_blank" rel="noopener noreferrer">Official source {i + 1} ↗</a>'
+                for i, url in enumerate(paragraph.get("sourceUrls", []))
+            )
+            if not links:
+                raise ValueError(f"Pilot guide paragraph lacks source URLs: {state_key} section {section_index}")
+            paragraphs.append(f'<p>{html.escape(paragraph["text"])} <span class="guide-sources">{links}</span></p>')
+        bullets = []
+        for bullet in section.get("bullets", []):
+            links = " ".join(
+                f'<a href="{safe_url(url)}" target="_blank" rel="noopener noreferrer">Official source {i + 1} ↗</a>'
+                for i, url in enumerate(bullet.get("sourceUrls", []))
+            )
+            if not links:
+                raise ValueError(f"Pilot guide bullet lacks source URLs: {state_key} section {section_index}")
+            bullets.append(f'<li>{html.escape(bullet["text"])} <span class="guide-sources">{links}</span></li>')
+        if not paragraphs and not bullets:
+            raise ValueError(f"Pilot guide section is empty: {state_key} section {section_index}")
+        blocks.append(f'<section class="pilot-guide-section"><h2>{heading}</h2>{"".join(paragraphs)}'
+                      f'{"<ul>" + "".join(bullets) + "</ul>" if bullets else ""}</section>')
+    resources = "".join(
+        f'<li><a href="{safe_url(item["url"])}" target="_blank" rel="noopener noreferrer">'
+        f'{html.escape(item["label"])} ↗</a></li>'
+        for item in guide["officialResources"]
+    )
+    return f'''<article class="card pilot-guide" aria-labelledby="pilot-guide-{state_key}">
+    <div class="official-kicker">{html.escape(guide["kicker"])}</div>
+    <h2 id="pilot-guide-{state_key}">{html.escape(guide["title"])}</h2>
+    <p class="pilot-guide-intro">{html.escape(guide["intro"])}</p>
+    {"".join(blocks)}
+    <section class="pilot-guide-section"><h2>{html.escape(guide["resourcesHeading"])}</h2><ul>{resources}</ul></section>
+    <p class="guide-reviewed"><strong>Last verified:</strong> {html.escape(guide["lastVerified"])} · <a href="/pages/question-methodology">Editorial method</a> · <a href="/pages/sources-update-policy">Sources and updates</a> · <a href="mailto:hello@drivereadyhub.com">Report an error</a></p>
+  </article>'''
+
 def page_html(state_key):
     st = STATES[state_key]
+    first_question_html, first_options_html = prerender_question(st["questions"][0])
     full = state_full_name(state_key)
     short = state_key.upper()
     name = st["name"]
     nq = len(st["questions"])
-    title = f"{full} DMV Practice Test ({short}) — Free {short} Permit & License Prep | DriveReady Hub"
-    desc = f"Free {full} ({short}) DMV practice test with {nq} questions based on {full} driver-handbook topics. Study, answer, and check explanations — 100% free."
+    ready_for_index = pilot_bank_ready(state_key, st["questions"])
+    labels = PILOT_PAGE_LABELS.get(state_key)
+    if labels:
+        title = f'{labels["title"]} — {nq} Official-Source Questions | DriveReady Hub'
+        desc = f'{labels["description"]} Includes {nq} questions, teaching explanations, and direct state-government links.'
+        h1_markup = html.escape(labels["h1"])
+        sub_text = f'{labels["description"]} Work through all {nq} questions without advertising requests.'
+    else:
+        title = f"{full} DMV Practice Test ({short}) — Free {short} Permit & License Prep | DriveReady Hub"
+        desc = f"Free {full} ({short}) DMV practice test with {nq} questions based on {full} driver-handbook topics. Study, answer, and check explanations — 100% free."
+        h1_markup = f'{html.escape(full)} <span class="em">DMV Practice</span>'
+        sub_text = f"Free {short} permit and license practice test — {nq} questions based on {full} driver-handbook topics."
     canonical = f"https://drivereadyhub.com/dmv/{state_key}/"
-    guide_html = GUIDE_BLOCKS[state_key]
+    robots_meta = "" if ready_for_index else '<meta name="robots" content="noindex,follow">'
+    guide_html = pilot_guide_html(state_key)
     official_panel, study_map = enrichment_html(state_key, full, st["questions"])
     source_data = OFFICIAL[state_key]
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
@@ -257,6 +378,29 @@ function startTimer(){ clearInterval(timerId); timeLeft = QS.length*60; timeBox.
   timerId=setInterval(function(){ timeLeft--; timeBox.textContent='⏱ '+fmt(timeLeft); if(timeLeft<=0){ clearInterval(timerId); finish(); } },1000); }
 function stopTimer(){ clearInterval(timerId); timeBox.style.display='none'; }
 
+function appendFeedback(container,q){
+  if(!q || !q.explanation) return;
+  const ex=document.createElement('div'); ex.className='explain';
+  const lead=document.createElement('div'); lead.textContent='💡 '+q.explanation; ex.appendChild(lead);
+  if(Array.isArray(q.whyOtherChoicesAreWrong) && q.whyOtherChoicesAreWrong.length){
+    const ul=document.createElement('ul'); ul.className='why-list';
+    q.whyOtherChoicesAreWrong.forEach(function(item){
+      const li=document.createElement('li');
+      li.textContent=(item.option ? item.option+': ' : '')+(item.explanation||'');
+      ul.appendChild(li);
+    });
+    ex.appendChild(ul);
+  }
+  if(q.officialSourceUrl){
+    const src=document.createElement('div'); src.className='answer-source';
+    const label=document.createElement('span');
+    label.textContent='Official source: '+(q.officialSourceTitle||'Official state source')+(q.officialSourceSection?' — '+q.officialSourceSection:'')+' · ';
+    const link=document.createElement('a'); link.href=q.officialSourceUrl; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='Open source ↗';
+    src.appendChild(label); src.appendChild(link); ex.appendChild(src);
+  }
+  container.appendChild(ex);
+}
+
 function render(){
   const q=QS[idx];
   document.getElementById('qProg').textContent=(idx+1)+' / '+QS.length;
@@ -275,7 +419,7 @@ function render(){
     b.onclick=function(){ choose(i); };
     opts.appendChild(b);
   });
-  if(answered[idx] && q.explanation){ const ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='💡 '+q.explanation; opts.appendChild(ex); }
+  if(answered[idx]) appendFeedback(opts,q);
   document.getElementById('prevBtn').disabled = idx===0;
   document.getElementById('nextBtn').textContent = (idx===QS.length-1)?'Finish ✓':'Next →';
 }
@@ -325,7 +469,7 @@ function reviewMode(wl){
       if(i===item.a && i!==q.answer) b.classList.add('wrong');
       b.disabled=true; opts.appendChild(b);
     });
-    const ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='💡 '+q.explanation; opts.appendChild(ex);
+    appendFeedback(opts,q);
     document.getElementById('prevBtn').style.display='none';
     document.getElementById('nextBtn').textContent='Next →';
     document.getElementById('nextBtn').onclick=function(){ if(item.a===q.answer) rcorrect++; r++; showR(); };
@@ -348,10 +492,9 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,follow">
+{robots_meta}
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="google-adsense-account" content="{PUB}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -369,7 +512,6 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:url" content="{canonical}">
 <meta name="twitter:image" content="https://drivereadyhub.com/og-image.png">
-{ADSENSE}
 <script type="application/ld+json">{ld_json}</script>
 <style>{COMMON_CSS}</style>
 </head>
@@ -381,8 +523,8 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
 
   <div class="breadcrumb"><a href="/">Home</a> &middot; <a href="/#dmv">DMV Practice Tests</a> &middot; <strong>{full}</strong></div>
   <header>
-    <h1>{full} <span class="em">DMV Practice</span></h1>
-    <p class="sub">Free {short} permit and license practice test — {nq} questions based on {full} driver-handbook topics.</p>
+    <h1>{h1_markup}</h1>
+    <p class="sub">{html.escape(sub_text)}</p>
   </header>
 
   {official_panel}
@@ -396,10 +538,10 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
     <div class="card">
       <div class="meta">
         <span class="badge" id="stateBadge">{name}</span>
-        <span id="qProg"></span>
+        <span id="qProg">1 / {nq}</span>
       </div>
-      <div id="qHolder"></div>
-      <div id="opts"></div>
+      <div id="qHolder">{first_question_html}</div>
+      <div id="opts">{first_options_html}</div>
       <div class="nav">
         <button class="act ghost" id="prevBtn">← Back</button>
         <button class="act" id="nextBtn">Next →</button>
@@ -431,7 +573,7 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
   <div style="text-align:center;color:var(--muted);font-size:.76rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);line-height:1.7;">
     <a href="/" style="color:var(--muted);text-decoration:none;">Home</a>
     <span style="margin:0 8px;">·</span>
-    <a href="/pages/question-methodology" style="color:var(--muted);text-decoration:none;">FAQ</a>
+    <a href="/pages/question-methodology" style="color:var(--muted);text-decoration:none;">Editorial Method</a>
     <span style="margin:0 8px;">·</span>
     <a href="/pages/about" style="color:var(--muted);text-decoration:none;">About</a>
     <span style="margin:0 8px;">·</span>

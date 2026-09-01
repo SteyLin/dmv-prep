@@ -1,0 +1,549 @@
+{
+  "ca": {
+    "kicker": "California DMV application and road-test guide",
+    "title": "California Provisional Licensing and Road Skills Guide",
+    "intro": "Use this California-only guide to connect the permit application, age-based provisional rules, official tests, required documents, and frequently confused handbook rules. Every factual note links to California DMV material.",
+    "lastVerified": "August 22, 2026",
+    "sections": [
+      {
+        "heading": "From a California instruction permit to a license",
+        "paragraphs": [
+          {
+            "text": "Start the application: Apply for an instruction permit, provide required identity and residency documents, pay the application fee, and pass the knowledge and vision tests. A permit allows practice only with a qualified licensed driver seated close enough to take control.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/getting-an-instruction-permit-and-drivers-license/"
+            ]
+          },
+          {
+            "text": "Move to a license: To obtain a driver’s license, hold the required permit, practice legally, and pass the behind-the-wheel drive test.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/getting-an-instruction-permit-and-drivers-license/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Rules that change at age 18",
+        "paragraphs": [
+          {
+            "text": "Applicants under 18: Applicants under 18 must be at least 15½ for a permit, complete driver education, and obtain parent or guardian approval. Before the drive test, they generally must be at least 16, hold a permit for at least six months, complete driver training, and document supervised practice.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/getting-an-instruction-permit-and-drivers-license/"
+            ]
+          },
+          {
+            "text": "Provisional restrictions: For the first 12 months, a provisional license generally bars driving from 11 p.m. to 5 a.m. and carrying passengers under 20 without a qualifying adult, subject to listed exceptions.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/getting-an-instruction-permit-and-drivers-license/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Inside California’s knowledge and drive tests",
+        "paragraphs": [
+          {
+            "text": "Knowledge and vision: The application process includes a knowledge test and a vision test. DMV provides official sample tests and handbook study material.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/the-testing-process/"
+            ]
+          },
+          {
+            "text": "Drive test: The behind-the-wheel test evaluates preparation, vehicle safety, control, intersections, turns, lane changes, traffic checks, and other driving skills.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/the-testing-process/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Build your California DMV document packet",
+        "paragraphs": [
+          {
+            "text": "Identity and residency: Bring an acceptable identity document and California residency documents. If applying for a REAL ID, follow the REAL ID document requirements shown by DMV.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/getting-an-instruction-permit-and-drivers-license/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "California rules worth a second look",
+        "paragraphs": [
+          {
+            "text": "Basic Speed Law: Never drive faster than is safe for current conditions, even when the posted limit is higher.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont2/"
+            ]
+          },
+          {
+            "text": "School buses: Yellow school-bus lights mean slow down and prepare to stop. Flashing red lights require a stop; the handbook provides an exception for a bus on the other side of a divided or multilane highway.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/"
+            ]
+          },
+          {
+            "text": "Phones: Handheld cell-phone use while driving is illegal. Adult drivers should use hands-free mode only when necessary; minors may use a phone only for specified emergency calls.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont1/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Numbers California applicants often confuse",
+        "paragraphs": [
+          {
+            "text": "Headlight distances: Dim high beams within 500 feet of an oncoming vehicle and within 300 feet of a vehicle you are following. Turn on low beams when wipers are needed because of fog, rain, or snow.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/introduction-to-driving/"
+            ]
+          },
+          {
+            "text": "Crosswalk parking distance: Do not park within 20 feet of a marked or unmarked crosswalk, or within 15 feet where a curb extension is present.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads-cont1/"
+            ]
+          },
+          {
+            "text": "School-zone speed: The handbook states 25 mph within 500 feet of a school while children are outside or crossing; some school zones may be posted as low as 15 mph.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Before the DMV drive test",
+        "paragraphs": [
+          {
+            "text": "Before arriving: Bring the required application and identity documents, and if taking the drive test, arrive with a properly registered and insured vehicle that can pass DMV’s safety check and with any required accompanying licensed driver.",
+            "sourceUrls": [
+              "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/the-testing-process/"
+            ]
+          }
+        ]
+      }
+    ],
+    "resourcesHeading": "California DMV primary sources",
+    "officialResources": [
+      {
+        "label": "Start the application",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/getting-an-instruction-permit-and-drivers-license/"
+      },
+      {
+        "label": "Knowledge and vision",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/the-testing-process/"
+      },
+      {
+        "label": "Basic Speed Law",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont2/"
+      },
+      {
+        "label": "School buses",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/"
+      },
+      {
+        "label": "Phones",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving-cont1/"
+      },
+      {
+        "label": "Headlight distances",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/introduction-to-driving/"
+      },
+      {
+        "label": "Crosswalk parking distance",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads-cont1/"
+      }
+    ]
+  },
+  "tx": {
+    "kicker": "Texas DPS licensing and law guide",
+    "title": "Texas Learner License, Testing, and Road-Law Guide",
+    "intro": "Follow the Texas DPS learner and provisional path, then use the Texas Driver Handbook and Transportation Code links to separate state law from generic driving advice.",
+    "lastVerified": "August 22, 2026",
+    "sections": [
+      {
+        "heading": "Texas permit and license path",
+        "paragraphs": [
+          {
+            "text": "Texas calls the beginner credential a learner license. Applicants must complete the applicable driver-education requirements, apply through Texas DPS, pass the required examinations, and obey learner-license restrictions before advancing to a provisional license.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf"
+            ]
+          },
+          {
+            "text": "A learner-license holder may drive only with a licensed adult who is at least 21, has at least one year of driving experience, occupies the seat beside the driver, and is not intoxicated, asleep, or distracted.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Teen and adult applicants",
+        "paragraphs": [
+          {
+            "text": "Texas teen applicants follow graduated-driver-licensing rules: a learner stage comes before a provisional stage, and provisional drivers have passenger and late-night restrictions unless a statutory exception applies. Adults do not use the teen provisional sequence, but they still must satisfy the application, identity, testing, and any driver-education requirements that apply to their age and circumstances.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Knowledge and driving tests",
+        "paragraphs": [
+          {
+            "text": "Prepare from the Texas Driver Handbook, not from memorized national rules. The knowledge examination covers Texas traffic laws, signs, safe-driving practices, and the effects of alcohol and drugs. A driving examination evaluates lawful vehicle control and observation in real traffic situations.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Documents and application readiness",
+        "paragraphs": [
+          {
+            "text": "Bring original or otherwise acceptable documents for identity, lawful presence or citizenship, Social Security number, and Texas residency, plus vehicle-registration and insurance evidence when DPS requires them. Document combinations and exemptions can vary, so check the current DPS checklist before the appointment rather than relying on an old study guide.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/section/driver-license/how-apply-texas-driver-license"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Texas rules worth mastering",
+        "paragraphs": [
+          {
+            "text": "Unless a lawful different limit applies, Texas uses prima facie speed limits rather than one blanket rural-highway number. The familiar 30 mph urban-district and 15 mph alley figures are conditional defaults; always obey the posted limit and reduce speed when conditions make that necessary.",
+            "sourceUrls": [
+              "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.352"
+            ]
+          },
+          {
+            "text": "For a school bus displaying alternating flashing red lights, traffic generally stops from either direction. The opposite side does not stop when the roadway is separated by an intervening space or physical barrier; a center left-turn lane by itself is not the kind of separation that creates the exception.",
+            "sourceUrls": [
+              "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.066"
+            ]
+          },
+          {
+            "text": "A flashing red traffic signal requires a stop, followed by the same rules that govern movement after stopping at a stop sign. A flashing yellow signal permits movement through the intersection or past the signal only with caution.",
+            "sourceUrls": [
+              "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.544.htm#544.008"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Common Texas test confusions",
+        "paragraphs": [
+          {
+            "text": "Do not treat every Texas rural highway as 70 mph, every school zone as automatically 20 mph, or every divided-looking road as exempt from the school-bus stop rule. Read the stem for posted-limit language, flashing-light conditions, roadway separation, direction of travel, and whether the intersection is controlled.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf"
+            ]
+          },
+          {
+            "text": "Texas has no general 'headlights whenever wipers are on' statute. The handbook rule focuses on nighttime and insufficient light or atmospheric conditions that prevent people or vehicles from being clearly seen at 1,000 feet.",
+            "sourceUrls": [
+              "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.547.htm#547.302"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Test-day checklist",
+        "paragraphs": [
+          {
+            "text": "Arrive early with the required application documents. If taking a driving test, use a vehicle that is registered, insured, and safe to operate. Before moving, adjust the seat and mirrors, fasten the safety belt, know the vehicle controls, signal every required movement, make complete stops, check blind spots, and obey the examiner without performing an unsafe or illegal act.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Official Texas resources",
+        "paragraphs": [
+          {
+            "text": "Use the current Texas Driver Handbook for study, the Texas DPS driver-license pages for appointments and application procedures, and the Texas Constitution and Statutes site for controlling Transportation Code text. Administrative procedures can change sooner than road-law fundamentals, so recheck DPS immediately before applying.",
+            "sourceUrls": [
+              "https://www.dps.texas.gov/section/driver-license"
+            ]
+          }
+        ]
+      }
+    ],
+    "resourcesHeading": "Texas DPS, TxDOT, and statute sources",
+    "officialResources": [
+      {
+        "label": "Texas Driver Handbook (DL-7)",
+        "url": "https://www.dps.texas.gov/internetforms/Forms/DL-7.pdf"
+      },
+      {
+        "label": "Texas DPS Driver License",
+        "url": "https://www.dps.texas.gov/section/driver-license"
+      },
+      {
+        "label": "Texas Transportation Code",
+        "url": "https://statutes.capitol.texas.gov/?link=TN"
+      },
+      {
+        "label": "Texas DPS — How to Apply for a Texas Driver License",
+        "url": "https://www.dps.texas.gov/section/driver-license/how-apply-texas-driver-license"
+      },
+      {
+        "label": "Texas Transportation Code Chapter 545",
+        "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.352"
+      },
+      {
+        "label": "Texas Transportation Code Chapter 545",
+        "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.545.htm#545.066"
+      },
+      {
+        "label": "Texas Transportation Code Chapter 544",
+        "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.544.htm#544.008"
+      },
+      {
+        "label": "Texas Transportation Code Chapter 547",
+        "url": "https://statutes.capitol.texas.gov/Docs/TN/htm/TN.547.htm#547.302"
+      }
+    ]
+  },
+  "fl": {
+    "kicker": "Florida Class E and GDL guide",
+    "title": "Florida Licensing Roadmap and Sunshine-State Driving Rules",
+    "intro": "Prepare for Florida’s Class E process with separate attention to teen GDL limits, document proof, official exams, school-bus rules, and service-center readiness.",
+    "lastVerified": "August 22, 2026",
+    "sections": [
+      {
+        "heading": "Starting with a learner license",
+        "paragraphs": [
+          {
+            "text": "Florida’s graduated licensing path begins with the Class E learner license for applicants who are at least 15. A parent or guardian must sign for applicants under 18, and the learner stage carries supervised-driving restrictions before an intermediate or full Class E license.",
+            "sourceUrls": [
+              "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "How the Florida path changes at 18",
+        "paragraphs": [
+          {
+            "text": "Applicants younger than 18 use Florida’s graduated licensing path, including parental consent, learner-stage supervision, and age-based driving curfews. Applicants 18 or older follow the standard Class E application and examination path rather than the teen GDL curfew schedule; check the current exam and document pages before applying.",
+            "sourceUrls": [
+              "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/",
+              "https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/driver-license-exams/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Exams and preparation",
+        "paragraphs": [
+          {
+            "text": "Prepare for the Class E Knowledge Exam from the Official Florida Driver License Handbook. The licensing process also includes vision and hearing screening and, when applicable, the driving skills test.",
+            "sourceUrls": [
+              "https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/driver-license-exams/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Identity and residency packet",
+        "paragraphs": [
+          {
+            "text": "Bring original or certified proof of identity, Social Security number, and two proofs of Florida residential address. Name changes must be supported by the required legal documents; applicants should use FLHSMV’s What To Bring checklist for their citizenship or immigration category.",
+            "sourceUrls": [
+              "https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Florida rules that change the answer",
+        "paragraphs": [
+          {
+            "text": "Florida-specific study points include stopping for school buses on two-way roads, the divided-highway exception for opposing traffic when the divider is a raised barrier or an unpaved median at least five feet wide, and the rule that painted lines alone are not a barrier.",
+            "sourceUrls": [
+              "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Sunshine State points that are easy to confuse",
+        "paragraphs": [
+          {
+            "text": "Do not memorize posted speeds as permission to ignore conditions: the handbook instructs drivers to slow below the posted limit when weather, roadway, or traffic conditions make the limit unsafe.",
+            "sourceUrls": [
+              "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Before you leave for the service center",
+        "paragraphs": [
+          {
+            "text": "Confirm the office and appointment procedure, assemble the original identity and residency documents, bring corrective lenses if needed, and verify that the vehicle used for a skills test is properly registered, insured, and safe to operate.",
+            "sourceUrls": [
+              "https://www.flhsmv.gov/locations/"
+            ]
+          }
+        ]
+      }
+    ],
+    "resourcesHeading": "Florida official desk references",
+    "officialResources": [
+      {
+        "label": "Official handbook",
+        "url": "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf"
+      },
+      {
+        "label": "Teen licensing rules",
+        "url": "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/"
+      },
+      {
+        "label": "Florida Statutes, Motor Vehicles",
+        "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Index&Title_Request=XXIII"
+      },
+      {
+        "label": "FLHSMV — Driver License Exams",
+        "url": "https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/driver-license-exams/"
+      },
+      {
+        "label": "FLHSMV — What To Bring",
+        "url": "https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/"
+      },
+      {
+        "label": "FLHSMV — Locations",
+        "url": "https://www.flhsmv.gov/locations/"
+      }
+    ]
+  },
+  "ny": {
+    "kicker": "New York permit and junior-license guide",
+    "title": "New York Permit-to-Road-Test Field Guide",
+    "intro": "New York’s permit path changes with age and region. Use these DMV sources to distinguish junior-driver restrictions, document proof, manual study, and road-test requirements.",
+    "lastVerified": "August 22, 2026",
+    "sections": [
+      {
+        "heading": "Choose the permit class and apply",
+        "paragraphs": [
+          {
+            "text": "New York applicants first determine the permit class and apply for a learner permit. DMV explains the application choices, required proof, vision testing, and knowledge test in the permit process; junior permit and junior license privileges differ by age and region.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/driver-license/get-learner-permit"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Junior-driver limits are not one statewide shortcut",
+        "paragraphs": [
+          {
+            "text": "Drivers under 18 must follow New York’s Graduated Driver License restrictions. Supervision, passenger limits, and where a junior permit or license may be used vary among upstate New York, New York City, and Long Island, so use the DMV regional restriction pages rather than assuming one rule applies everywhere.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/driver-license/younger-driver/the-graduated-license-law"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Knowledge test, practice, and road test",
+        "paragraphs": [
+          {
+            "text": "Study all chapters of the New York State Driver’s Manual, then use DMV’s official chapter quizzes. After qualifying practice and any required pre-licensing course, schedule the road test and review the DMV instructions for the accompanying driver and test vehicle.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/new-york-state-drivers-manual-practice-tests"
+            ]
+          },
+          {
+            "text": "The road-test vehicle must meet DMV requirements, and the applicant must bring the permit and any required course certificate or electronic completion record.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/driver-license/schedule-and-take-road-test"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Build the document proof set",
+        "paragraphs": [
+          {
+            "text": "Use DMV’s document guide to select proofs that satisfy identity, age, and residency requirements. Bring original or certified documents and make sure names match or are connected by acceptable name-change evidence.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/driver-license/prepare-for-and-take-your-permit-test#step-3-bring-your-documents-to-a-dmv-office"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "High-frequency New York traps",
+        "paragraphs": [
+          {
+            "text": "New York requires traffic in both directions to stop at least 20 feet from a school bus displaying flashing red lights, including on divided highways. Drivers must also remember the 25 mph New York City default unless another limit is posted and the state’s location-specific junior-license rules.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-6-passing"
+            ]
+          },
+          {
+            "text": "At a nonworking traffic signal, stop as for a stop sign and apply right-of-way rules. A flashing red signal also requires a full stop; flashing yellow means slow down and proceed with caution.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Road-test morning check",
+        "paragraphs": [
+          {
+            "text": "Bring your learner permit, required course proof, an eligible accompanying driver, and a properly registered, inspected, and insured vehicle. Check signals, brake lights, horn, mirrors, tires, and seat belts before traveling to the test site.",
+            "sourceUrls": [
+              "https://dmv.ny.gov/driver-license/schedule-and-take-road-test"
+            ]
+          }
+        ]
+      }
+    ],
+    "resourcesHeading": "New York DMV and statute sources",
+    "officialResources": [
+      {
+        "label": "Driver manual and quizzes",
+        "url": "https://dmv.ny.gov/new-york-state-drivers-manual-practice-tests"
+      },
+      {
+        "label": "Learner permit",
+        "url": "https://dmv.ny.gov/driver-license/get-learner-permit"
+      },
+      {
+        "label": "Vehicle and Traffic Law",
+        "url": "https://www.nysenate.gov/legislation/laws/VAT"
+      },
+      {
+        "label": "New York DMV — Graduated Driver License Law",
+        "url": "https://dmv.ny.gov/driver-license/younger-driver/the-graduated-license-law"
+      },
+      {
+        "label": "New York DMV — Schedule and Take a Road Test",
+        "url": "https://dmv.ny.gov/driver-license/schedule-and-take-road-test"
+      },
+      {
+        "label": "New York DMV — Prove Identity, Age and Residency",
+        "url": "https://dmv.ny.gov/driver-license/prepare-for-and-take-your-permit-test#step-3-bring-your-documents-to-a-dmv-office"
+      },
+      {
+        "label": "New York State Driver's Manual — Chapter 6: Passing",
+        "url": "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-6-passing"
+      },
+      {
+        "label": "New York State Driver's Manual — Chapter 4: Traffic Control",
+        "url": "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control"
+      }
+    ]
+  }
+}

@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """Generates /ca/ Canada knowledge practice page (country mode).
 Timed Mock Exam + Review Wrong Answers added. JS kept OUTSIDE the f-string
-to avoid brace-escaping pitfalls. Reuses COMMON_CSS + AdSense Auto-ads.
+to avoid brace-escaping pitfalls. Reuses COMMON_CSS and the ad-free quiz pattern.
 """
-import os, json, importlib.util
+import os, json, html, importlib.util, html
+
+
+def prerender_question(question, bilingual=False):
+    stem_key = "q_en" if bilingual else "q"
+    options_key = "options_en" if bilingual else "options"
+    stem = html.escape(str(question[stem_key]))
+    options = "".join(
+        f'<button class="opt" type="button" disabled>{html.escape(str(option))}</button>'
+        for option in question[options_key]
+    )
+    return f'<div class="q-text" id="q1">1. {stem}</div>', options
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "ca")
 os.makedirs(OUT, exist_ok=True)
-
-PUB = "ca-pub-7503096549502749"
-ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
 
 COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
 <div class="card" style="margin-top:24px;">
@@ -200,6 +208,7 @@ render();
 
 def page_html(data):
     st = data
+    first_question_html, first_options_html = prerender_question(st["questions"][0])
     full = "Canada (G1 / Class 7)"
     nq = len(st["questions"])
     title = "Canada Driving Knowledge Practice Test - Free G1 / Class 7 Prep | DriveReady Hub"
@@ -225,7 +234,6 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
 <meta name="robots" content="noindex,follow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="google-adsense-account" content="{PUB}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -243,7 +251,6 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:url" content="{canonical}">
 <meta name="twitter:image" content="https://drivereadyhub.com/og-image.png">
-{ADSENSE}
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <style>{COMMON_CSS}</style>
 </head>
@@ -268,10 +275,10 @@ themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-them
     <div class="card">
       <div class="meta">
         <span class="badge" id="stateBadge">{full}</span>
-        <span id="qProg"></span>
+        <span id="qProg">1 / {nq}</span>
       </div>
-      <div id="qHolder"></div>
-      <div id="opts"></div>
+      <div id="qHolder">{first_question_html}</div>
+      <div id="opts">{first_options_html}</div>
       <div class="nav">
         <button class="act ghost" id="prevBtn">← Back</button>
         <button class="act" id="nextBtn">Next →</button>

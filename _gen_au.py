@@ -4,16 +4,24 @@ Generates /au/ Australia DKT practice page (category mode).
 
 Tabbed layout: Full DKT + Road Signs & Markings + Traffic Rules & Safety
 + Alcohol & Hazards. Adds Timed Mock Exam (countdown) and a "Review Wrong
-Answers" mode on the result screen. Reuses COMMON_CSS + AdSense Auto-ads.
+Answers" mode on the result screen. Reuses COMMON_CSS and the ad-free quiz pattern.
 """
-import os, json
+import os, json, html
+
+
+def prerender_question(question, bilingual=False):
+    stem_key = "q_en" if bilingual else "q"
+    options_key = "options_en" if bilingual else "options"
+    stem = html.escape(str(question[stem_key]))
+    options = "".join(
+        f'<button class="opt" type="button" disabled>{html.escape(str(option))}</button>'
+        for option in question[options_key]
+    )
+    return f'<div class="q-text" id="q1">1. {stem}</div>', options
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "au")
 os.makedirs(OUT, exist_ok=True)
-
-PUB = "ca-pub-7503096549502749"
-ADSENSE = ""  # Interactive test pages intentionally make no ad requests.
 
 COUNTRY_GUIDE = r'''<!-- COUNTRY_GUIDE_START -->
 <div class="card" style="margin-top:24px;">
@@ -137,6 +145,7 @@ def build_data(au):
 
 def page_html(au):
     data = build_data(au)
+    first_question_html, first_options_html = prerender_question(data["full"][0])
     nfull = len(data["full"])
     nsigns = len(data["signs"])
     nrules = len(data["rules"])
@@ -157,7 +166,6 @@ def page_html(au):
 <meta name="robots" content="noindex,follow">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="google-adsense-account" content="{PUB}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -175,7 +183,6 @@ def page_html(au):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:url" content="{canonical}">
 <meta name="twitter:image" content="https://drivereadyhub.com/og-image.png">
-{ADSENSE}
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <style>{COMMON_CSS}</style>
 </head>
@@ -207,10 +214,10 @@ def page_html(au):
     <div class="card">
       <div class="meta">
         <span class="badge" id="tabBadge">Full DKT</span>
-        <span id="qProg"></span>
+        <span id="qProg">1 / {nfull}</span>
       </div>
-      <div id="qHolder"></div>
-      <div id="opts"></div>
+      <div id="qHolder">{first_question_html}</div>
+      <div id="opts">{first_options_html}</div>
       <div class="nav">
         <button class="act ghost" id="prevBtn">← Back</button>
         <button class="act" id="nextBtn">Next →</button>
