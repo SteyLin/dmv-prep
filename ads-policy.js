@@ -2,11 +2,22 @@
   'use strict';
 
   const PUBLISHER_ID = 'ca-pub-7503096549502749';
-  const ELIGIBLE_ROUTES = new Set([
-    '/pages/buying-newused',
-    '/pages/insurance-factors',
-    '/pages/legal-alcohol-laws',
-    '/pages/maintenance-registration'
+
+  // Ads load ONLY on long-form guide pages under /pages/, except the
+  // excluded set below (policy pages, contact, calculators — matching the
+  // disclosures on /pages/about and /pages/privacy-policy). Practice tests
+  // (/dmv/*, /uk/, /ca/, /au/, /de/, /ie/), the home page and error pages
+  // never load advertising.
+  const EXCLUDED_ROUTES = new Set([
+    '/pages',                       // guides hub index
+    '/pages/privacy-policy',
+    '/pages/editorial-policy',
+    '/pages/corrections-policy',
+    '/pages/sources-update-policy',
+    '/pages/question-methodology',
+    '/pages/contact',
+    '/pages/tools-fuel-calculator',
+    '/pages/tools-loan-calculator'
   ]);
 
   function normalizedPath(pathname) {
@@ -21,7 +32,11 @@
   }
 
   function isEligiblePage() {
-    return ELIGIBLE_ROUTES.has(normalizedPath(window.location.pathname)) && !hasNoindex();
+    const path = normalizedPath(window.location.pathname);
+    if (!path.startsWith('/pages/')) return false;   // guides only
+    if (EXCLUDED_ROUTES.has(path)) return false;
+    if (hasNoindex()) return false;
+    return true;
   }
 
   function loadAds() {
@@ -38,7 +53,7 @@
   }
 
   window.DriveReadyAds = Object.freeze({
-    eligibleRoutes: Object.freeze(Array.from(ELIGIBLE_ROUTES)),
+    excludedRoutes: Object.freeze(Array.from(EXCLUDED_ROUTES)),
     isEligiblePage,
     loadAds
   });

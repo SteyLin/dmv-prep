@@ -48,10 +48,10 @@
 /pages/right-of-way.html /pages/right-of-way 301
 /pages/road-signs.html /pages/road-signs 301
 /pages/sources-update-policy.html /pages/sources-update-policy 301
-/pages/state-ca.html /pages/state-ca 301
-/pages/state-fl.html /pages/state-fl 301
-/pages/state-ny.html /pages/state-ny 301
-/pages/state-tx.html /pages/state-tx 301
+/pages/state-ca.html /dmv/ca/ 301
+/pages/state-fl.html /dmv/fl/ 301
+/pages/state-ny.html /dmv/ny/ 301
+/pages/state-tx.html /dmv/tx/ 301
 /pages/tools-fuel-calculator.html /pages/tools-fuel-calculator 301
 /pages/tools-loan-calculator.html /pages/tools-loan-calculator 301
 /pages/tools-recalls.html /pages/tools-recalls 301
@@ -61,3 +61,7 @@
 /pages/tools-title-transfer.html /pages/maintenance-registration 301
 /pages/tools-vin-basics /pages/buying-newused 301
 /pages/tools-vin-basics.html /pages/buying-newused 301
+/pages/state-ca /dmv/ca/ 301
+/pages/state-fl /dmv/fl/ 301
+/pages/state-ny /dmv/ny/ 301
+/pages/state-tx /dmv/tx/ 301
